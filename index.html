@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Learning.land</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Fredoka para un look infantil y legible -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background-color: #fdf6e2;
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        /* custom scrollbar para el menú izquierdo deslizable */
+        .custom-scroll {
+            overflow-y: auto !important;
+            scrollbar-width: thin;
+            scrollbar-color: #047857 #ecfdf5;
+            touch-action: pan-y;
+            -webkit-overflow-scrolling: touch;
+        }
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #ecfdf5;
+            border-radius: 9999px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background-color: #047857;
+            border-radius: 9999px;
+            border: 1px solid #ecfdf5;
+        }
+
+        /* Animación de letras saltarinas lentas */
+        @keyframes gentleBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+        .bouncing-letter {
+            display: inline-block;
+            animation: gentleBounce 2.5s ease-in-out infinite;
+        }
+
+        /* Animación ondulada de caminata de huellas alrededor del título (prenden dos y se apaga una) */
+        @keyframes pawWalk {
+            0%, 100% { opacity: 0.15; transform: scale(0.85); filter: drop-shadow(0 0 0 transparent); }
+            15% { opacity: 1; transform: scale(1.1); filter: drop-shadow(0 2px 4px rgba(251,191,36,0.5)); }
+            30% { opacity: 1; transform: scale(1); }
+            45% { opacity: 0.15; transform: scale(0.85); }
+        }
+        .animated-paw {
+            animation: pawWalk 4s infinite ease-in-out;
+            opacity: 0.15;
+            transition: all 0.3s;
+        }
+
+        /* Efecto de borde de madera */
+        .wood-panel {
+            background: linear-gradient(135deg, #854d0e 0%, #713f12 100%);
+            border-bottom: 5px solid #451a03;
+        }
+
+        /* Animación para ondas de sonido */
+        @keyframes waveAnimate {
+            0%, 100% { height: 8px; }
+            50% { height: 35px; }
+        }
+        .wave-bar {
+            width: 4px;
+            background-color: #10b981;
+            border-radius: 9999px;
+            animation: waveAnimate 0.8s ease-in-out infinite;
+            height: 15px;
+        }
+
+        /* Estilo de botones estilo burbuja / gomita */
+        .btn-burbuja {
+            box-shadow: 0 6px 0 #b45309;
+            transform: translateY(0px);
+            transition: all 0.1s ease;
+        }
+        .btn-burbuja:active {
+            box-shadow: 0 2px 0 #b45309;
+            transform: translateY(4px);
+        }
+
+        /* Efecto de parpadeo de casilla de álbum actual */
+        @keyframes borderFlash {
+            0%, 100% { border-color: #f59e0b; box-shadow: 0 0 10px rgba(245, 158, 11, 0.6); }
+            50% { border-color: #fbbf24; box-shadow: 0 0 2px rgba(245, 158, 11, 0.2); }
+        }
+        .current-album-item {
+            animation: borderFlash 1.5s infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-start p-3 md:p-6 pb-12 select-none">
+
+    <!-- CONTENEDOR CENTRAL DEL JUEGO -->
+    <div class="w-full max-w-4xl bg-[#fffef9] border-8 border-amber-900 rounded-[2.5rem] shadow-[0_16px_0_#451a03] p-4 md:p-6 relative">
+        
+        <!-- CABECERA DE JUEGO COMPACTA -->
+        <header class="flex items-stretch gap-3 mb-4 w-full relative">
+            
+            <!-- Botón del menú lateral (Solo flechita indicadora) -->
+            <button onclick="toggleCollectionDrawer()" class="btn-burbuja bg-amber-500 hover:bg-amber-400 text-white font-extrabold px-4 md:px-6 rounded-2xl border-b-6 border-amber-700 flex items-center justify-center transition-all">
+                <i class="fa-solid fa-arrow-right text-xl md:text-2xl animate-pulse"></i>
+            </button>
+
+            <!-- Título Principal Compacto y Transparente (Con Huellas Onduladas Orbitantes y Animación de Letras) -->
+            <div class="flex-1 relative overflow-hidden flex flex-col items-center justify-center p-2.5 md:p-3">
+                <!-- Huellas con trayecto ondulado alrededor del título -->
+                <div class="absolute inset-0 pointer-events-none">
+                    <!-- Fila de huellitas superior ondulada -->
+                    <span class="animated-paw absolute text-amber-500/60 text-sm md:text-base opacity-20" style="top: 8%; left: 8%; animation-delay: 0.0s;"><i class="fa-solid fa-paw"></i></span>
+                    <span class="animated-paw absolute text-amber-500/60 text-sm md:text-base opacity-20" style="top: 15%; left: 22%; animation-delay: 0.3s; transform: rotate(15deg);"><i class="fa-solid fa-paw"></i></span>
+                    <span class="animated-paw absolute text-amber-500/60 text-sm md:text-base opacity-20" style="top: 5%; left: 36%; animation-delay: 0.6s; transform: rotate(-10deg);"><i class="fa-solid fa-paw"></i></span>
+                    <span class="animated-paw absolute text-amber-500/60 text-sm md:text-base opacity-20" style="top: 18%; left: 50%; animation-delay: 0.9s; transform: rotate(20deg);"><i class="fa-solid fa-paw"></i></span>
+                    <span class="animated-paw absolute text-amber-500/60 text-sm md:text-base opacity-20" style="top: 6%; left: 64%; animation-delay: 1.2s; transform: rotate(-5deg);"><i class="fa-solid fa-paw"></i></span>
+                    <span class="animated-paw absolute text-amber-500/60 text-sm md:text-base opacity-20" style="top: 15%; left: 78%; animation-delay: 1.5s; transform: rotate(15deg);"><i class="fa-solid fa-paw"></i></span>
+                    <span class="animated-paw absolute text-amber-500/60 text-sm md:text-base opacity-20" style="top: 8%; left: 90%; animation-delay: 1.8s; transform: rotate(25deg);"><i class="fa-solid fa-paw"></i></span>
+
+                    <!-- Fila de huellitas inferior ondulada -->
+                    <span class="animated-paw absolute text-amber-500/60 text-sm md:text-base opacity-20" style="bottom: 12%; left: 12%; animation-delay: 2.1s; transform: rotate(-20deg);"><i class="fa-solid fa-paw"></i></span>
+                    <span class="animated-paw absolute text-amber-500/60 text-sm md:text-base opacity-20" style="bottom: 4%; left: 26%; animation-delay: 2.4s; transform: rotate(5deg);"><i class="fa-solid fa-paw"></i></span>
+                    <span class="animated-paw absolute text-amber-500/60 text-sm md:text-base opacity-20" style="bottom: 14%; left: 40%; animation-delay: 2.7s; transform: rotate(-15deg);"><i class="fa-solid fa-paw"></i></span>
+                    <span class="animated-paw absolute text-amber-500/60 text-sm md:text-base opacity-20" style="bottom: 5%; left: 55%; animation-delay: 3.0s; transform: rotate(10deg);"><i class="fa-solid fa-paw"></i></span>
+                    <span class="animated-paw absolute text-amber-500/60 text-sm md:text-base opacity-20" style="bottom: 15%; left: 69%; animation-delay: 3.3s; transform: rotate(-5deg);"><i class="fa-solid fa-paw"></i></span>
+                    <span class="animated-paw absolute text-amber-500/60 text-sm md:text-base opacity-20" style="bottom: 6%; left: 82%; animation-delay: 3.6s; transform: rotate(20deg);"><i class="fa-solid fa-paw"></i></span>
+                    <span class="animated-paw absolute text-amber-500/60 text-sm md:text-base opacity-20" style="bottom: 12%; left: 92%; animation-delay: 3.9s; transform: rotate(-10deg);"><i class="fa-solid fa-paw"></i></span>
+                </div>
+
+                <!-- Título Dinámico -->
+                <h1 id="main-adventure-title" class="text-2xl md:text-4xl font-black text-emerald-600 text-center tracking-wide drop-shadow-sm select-none z-10 uppercase">
+                    <!-- Se rellena dinámicamente con letras saltarinas -->
+                </h1>
+                <p class="text-[9px] md:text-[11px] font-bold text-amber-600 tracking-[0.15em] uppercase z-10 flex items-center gap-1.5 mt-0.5 select-none">
+                    <i class="fa-solid fa-star text-[8px]"></i> learn english playing <i class="fa-solid fa-star text-[8px]"></i>
+                </p>
+            </div>
+
+            <!-- Columna Derecha: Pestañas de Modos de Juego Apiladas y Marcador de Estrellas -->
+            <div class="flex flex-col gap-2 justify-between items-end min-w-[100px] md:min-w-[130px]">
+                <!-- Pestañas de Modo de Juego (Apiladas Verticalmente para Ahorrar Espacio) -->
+                <div class="flex flex-col gap-1 w-full z-20">
+                    <button id="tab-spelling" onclick="setGameMode('spelling')" class="py-1 px-2.5 rounded-lg text-xs font-extrabold text-center transition-all bg-emerald-500 text-white shadow border border-emerald-600 hover:scale-105 active:scale-95 flex items-center justify-between gap-1">
+                        <span>Spelling 🧩</span>
+                        <i class="fa-solid fa-spell-check text-[10px]"></i>
+                    </button>
+                    <button id="tab-speaking" onclick="setGameMode('speaking')" class="py-1 px-2.5 rounded-lg text-xs font-extrabold text-center transition-all bg-amber-100 text-amber-850 shadow border border-amber-200 hover:scale-105 active:scale-95 flex items-center justify-between gap-1">
+                        <span>Speaking 🎙️</span>
+                        <i class="fa-solid fa-microphone text-[10px]"></i>
+                    </button>
+                    <button id="tab-writing" onclick="setGameMode('writing')" class="py-1 px-2.5 rounded-lg text-xs font-extrabold text-center transition-all bg-amber-100 text-amber-850 shadow border border-amber-200 hover:scale-105 active:scale-95 flex items-center justify-between gap-1">
+                        <span>Writing ✍️</span>
+                        <i class="fa-solid fa-pencil text-[10px]"></i>
+                    </button>
+                </div>
+
+                <!-- Marcador de Estrellas -->
+                <div class="flex items-center gap-1.5 px-3 py-1 bg-yellow-400 border-2 border-yellow-600 rounded-full text-amber-950 font-black shadow-md text-xs md:text-sm select-none">
+                    <i class="fa-solid fa-star text-amber-900 animate-spin" style="animation-duration: 8s"></i>
+                    <span id="stars-counter">0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- ==============================================
+             1. SECCIÓN PRINCIPAL: ANIMAL SPELLING
+             ============================================== -->
+        <main id="section-spelling" class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            
+            <!-- COLUMNA IZQUIERDA: Tarjeta del Animal Interactiva -->
+            <section class="md:col-span-5 flex flex-col items-center justify-center bg-white border-4 border-amber-800 rounded-3xl p-5 shadow-xl relative min-h-[300px]">
+                <div class="absolute top-2 left-2 bg-emerald-100 text-emerald-800 rounded-full px-3 py-0.5 font-bold text-xs shadow-inner">
+                    <span id="animal-difficulty-badge">EASY</span>
+                </div>
+
+                <div onclick="playActiveAnimalSound()" class="w-32 h-32 md:w-40 md:h-40 rounded-full bg-gradient-to-tr from-amber-100 to-yellow-200 flex items-center justify-center border-6 border-amber-300 shadow-inner transform transition-all hover:scale-105 active:scale-95 cursor-pointer relative my-4">
+                    <span id="animal-display-emoji" class="text-6xl md:text-7xl drop-shadow-md">🐱</span>
+                    <div class="absolute bottom-1 right-1 bg-emerald-500 text-white rounded-full w-8 h-8 flex items-center justify-center border-2 border-white shadow-md">
+                        <i class="fa-solid fa-volume-high text-xs"></i>
+                    </div>
+                </div>
+            </section>
+
+            <!-- COLUMNA DERECHA: Zona del Rompecabezas de Deletreo -->
+            <section class="md:col-span-7 flex flex-col justify-between bg-amber-50 border-4 border-amber-800 rounded-3xl p-5 shadow-xl relative min-h-[300px]">
+                <div class="wood-panel text-white py-1 px-4 rounded-xl text-center shadow border-2 border-amber-950 -mt-2">
+                    <span class="text-yellow-300 font-bold tracking-widest text-xs md:text-sm">SPELL THE WORD! 🧩</span>
+                </div>
+
+                <!-- Casillas de destino (Palabra a deletrear) -->
+                <div id="spelling-word-slots" class="flex flex-wrap justify-center gap-2 my-6">
+                    <!-- Se rellena con casillas vacías dinámicamente -->
+                </div>
+
+                <!-- Letras disponibles para arrastrar/tocar -->
+                <div id="spelling-pool-letters" class="flex flex-wrap justify-center gap-2 md:gap-3 p-3 bg-amber-100/50 rounded-2xl border-2 border-amber-200 shadow-inner min-h-[70px]">
+                    <!-- Se rellena con botones de letras dinámicamente -->
+                </div>
+
+                <!-- Botones de Acción de Apoyo -->
+                <div class="flex justify-between items-center mt-5">
+                    <button onclick="addCurrentToPracticeFolder()" class="text-xs md:text-sm font-bold text-amber-900 hover:text-amber-700 transition-all flex flex-col items-start hover:scale-105 active:scale-95 text-left leading-tight">
+                        <span class="opacity-80">Difficult to spell?</span>
+                        <span class="underline flex items-center gap-1 mt-0.5 font-extrabold">
+                            <i class="fa-solid fa-folder-plus text-[10px]"></i>Add to Folder 📂
+                        </span>
+                    </button>
+                    
+                    <button onclick="skipSpellingTask()" class="text-xs md:text-sm font-bold text-amber-900 hover:text-amber-700 transition-all flex flex-col items-end hover:scale-105 active:scale-95 text-right leading-tight">
+                        <span class="opacity-80">Don't know it?</span>
+                        <span class="underline flex items-center gap-1 mt-0.5 font-extrabold">
+                            Skip ⏭️
+                        </span>
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- ==============================================
+             2. SECCIÓN PRINCIPAL: ANIMAL SPEAKING
+             ============================================== -->
+        <main id="section-speaking" class="hidden grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+            
+            <!-- COLUMNA IZQUIERDA: Tarjeta Gigante Interactiva (Solo Emoji del Animal con Pronunciación) -->
+            <section class="md:col-span-5 flex flex-col items-center justify-center bg-white border-4 border-emerald-700 rounded-3xl p-6 shadow-2xl relative min-h-[320px]">
+                <div onclick="playActiveAnimalSound()" class="w-32 h-32 md:w-40 md:h-40 rounded-full bg-gradient-to-tr from-emerald-100 to-emerald-200 flex items-center justify-center border-6 border-emerald-300 shadow-inner transform transition-all hover:scale-105 active:scale-95 cursor-pointer relative my-4">
+                    <!-- Icono interactivo para escuchar la pronunciación en inglés al tocar -->
+                    <span class="speaking-animal-emoji text-6xl md:text-7xl drop-shadow-md select-none">🐱</span>
+                    <div class="absolute bottom-1 right-1 bg-emerald-600 text-white rounded-full w-8 h-8 flex items-center justify-center border-2 border-white shadow-md">
+                        <i class="fa-solid fa-volume-high text-xs"></i>
+                    </div>
+                </div>
+            </section>
+
+            <!-- COLUMNA DERECHA: Zona de Grabación y Botones directos -->
+            <section class="md:col-span-7 flex flex-col justify-between bg-emerald-50 border-4 border-emerald-800 rounded-3xl p-5 shadow-2xl relative min-h-[320px]">
+                <div class="wood-panel text-white py-1.5 px-4 rounded-xl text-center shadow border-2 border-emerald-950 -mt-1">
+                    <span class="text-yellow-300 font-bold tracking-widest text-xs md:text-sm">PRONOUNCE THE WORD! 🎙️</span>
+                </div>
+
+                <!-- Visualizador de Onda de Sonido -->
+                <div class="bg-white rounded-2xl border-2 border-emerald-300 p-4 shadow-inner text-center my-4 flex-1 flex flex-col justify-center items-center">
+                    <div id="soundwave-container" class="hidden flex items-center justify-center gap-1.5 my-3">
+                        <div class="wave-bar" style="animation-delay: 0.1s"></div>
+                        <div class="wave-bar" style="animation-delay: 0.3s"></div>
+                        <div class="wave-bar" style="animation-delay: 0.5s"></div>
+                        <div class="wave-bar" style="animation-delay: 0.2s"></div>
+                        <div class="wave-bar" style="animation-delay: 0.4s"></div>
+                    </div>
+                    <p id="speaking-feedback-prompt" class="text-sm font-bold text-emerald-800">Tap the button and speak clearly!</p>
+                </div>
+
+                <!-- Panel inferior de interacción de micrófono -->
+                <div class="flex flex-col items-center gap-4 w-full">
+                    <button onclick="toggleSpeakingRecognition()" class="flex items-center justify-center gap-3 bg-emerald-500 hover:bg-emerald-400 text-white font-black px-8 py-4 rounded-2xl border-b-6 border-emerald-700 transition-all hover:scale-[1.02] active:scale-95 shadow-lg text-lg w-full max-w-[320px]">
+                        <i id="speaking-mic-icon" class="fa-solid fa-microphone text-xl animate-pulse"></i>
+                        <span id="speaking-btn-text">Speak now! 🎙️</span>
+                    </button>
+
+                    <div class="flex justify-between w-full max-w-md px-2">
+                        <button onclick="addCurrentToPracticeFolder()" class="text-xs md:text-sm font-bold text-amber-900 hover:text-amber-700 transition-all flex flex-col items-start hover:scale-105 active:scale-95 text-left leading-tight">
+                            <span class="opacity-80">Difficult to say?</span>
+                            <span class="underline flex items-center gap-1 mt-0.5 font-extrabold">
+                                <i class="fa-solid fa-folder-plus text-xs"></i>Add to Folder 📂
+                            </span>
+                        </button>
+                        
+                        <button onclick="skipSpeakingTask()" class="text-xs md:text-sm font-bold text-amber-900 hover:text-amber-700 transition-all flex flex-col items-end hover:scale-105 active:scale-95 text-right leading-tight">
+                            <span class="opacity-80">Can't use mic?</span>
+                            <span class="underline flex items-center gap-1 mt-0.5 font-extrabold">
+                                Skip ⏭️
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- ==============================================
+             3. SECCIÓN PRINCIPAL: ANIMAL WRITING
+             ============================================== -->
+        <main id="section-writing" class="hidden grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+            
+            <!-- COLUMNA IZQUIERDA: Tarjeta Interactiva de Dictado / Rellenar -->
+            <section class="md:col-span-5 flex flex-col items-center justify-center bg-white border-4 border-indigo-700 rounded-3xl p-5 shadow-2xl relative min-h-[320px]">
+                <div class="absolute top-2 left-2 bg-indigo-100 text-indigo-800 rounded-full px-3 py-0.5 font-bold text-xs shadow-inner">
+                    <span id="writing-activity-label">FILL THE BLANKS</span>
+                </div>
+
+                <!-- Contenedor del animal con soporte de pronunciación por clic -->
+                <div id="writing-animal-card" class="w-32 h-32 md:w-36 md:h-36 rounded-full bg-gradient-to-tr from-indigo-100 to-indigo-200 flex items-center justify-center border-6 border-indigo-300 shadow-inner transform transition-all hover:scale-105 active:scale-95 cursor-pointer relative my-4" onclick="playActiveAnimalSound()">
+                    <span id="writing-display-emoji" class="text-6xl md:text-7xl drop-shadow-md select-none">🐱</span>
+                    <div class="absolute bottom-1 right-1 bg-indigo-600 text-white rounded-full w-8 h-8 flex items-center justify-center border-2 border-white shadow-md">
+                        <i class="fa-solid fa-volume-high text-xs"></i>
+                    </div>
+                </div>
+            </section>
+
+            <!-- COLUMNA DERECHA: Zona de Escritura y Teclado Táctil -->
+            <section class="md:col-span-7 flex flex-col justify-between bg-indigo-50 border-4 border-indigo-800 rounded-3xl p-5 shadow-2xl relative min-h-[320px]">
+                <div class="wood-panel text-white py-1.5 px-4 rounded-xl text-center shadow border-2 border-indigo-950 -mt-2">
+                    <span class="text-yellow-300 font-bold tracking-widest text-xs md:text-sm">WRITE THE WORD! ✍️</span>
+                </div>
+
+                <!-- Campo de Entrada / Letras Faltantes (Espacios para Completar) -->
+                <div class="my-3 text-center">
+                    <div id="writing-word-display" class="flex justify-center gap-1.5 md:gap-2 mb-3">
+                        <!-- Se llena dinámicamente con letras o guiones -->
+                    </div>
+                    <input id="writing-hidden-input" type="text" class="absolute opacity-0 pointer-events-none" autocomplete="off" spellcheck="false" />
+                </div>
+
+                <!-- Teclado en pantalla interactivo adaptado para niños -->
+                <div class="bg-indigo-100/60 p-2.5 rounded-2xl border-2 border-indigo-200 shadow-inner">
+                    <div class="grid grid-cols-10 gap-1 mb-1 justify-center" id="keyboard-row-1"></div>
+                    <div class="grid grid-cols-9 gap-1 mb-1 justify-center px-4" id="keyboard-row-2"></div>
+                    <div class="grid grid-cols-9 gap-1 justify-center px-6" id="keyboard-row-3"></div>
+                </div>
+
+                <!-- Soporte de Acción de Escritura -->
+                <div class="flex justify-between items-center mt-3">
+                    <button onclick="addCurrentToPracticeFolder()" class="text-xs font-bold text-indigo-900 hover:text-indigo-700 transition-all flex flex-col items-start hover:scale-105 active:scale-95 text-left leading-tight">
+                        <span class="opacity-80">Difficult to write?</span>
+                        <span class="underline flex items-center gap-1 mt-0.5 font-extrabold">
+                            <i class="fa-solid fa-folder-plus text-[10px]"></i>Add to Folder 📂
+                        </span>
+                    </button>
+                    
+                    <button onclick="skipWritingTask()" class="text-xs font-bold text-indigo-900 hover:text-indigo-700 transition-all flex flex-col items-end hover:scale-105 active:scale-95 text-right leading-tight">
+                        <span class="opacity-80">Need help?</span>
+                        <span class="underline flex items-center gap-1 mt-0.5 font-extrabold">
+                            Skip ⏭️
+                        </span>
+                    </button>
+                </div>
+            </section>
+        </main>
+
+    </div>
+
+    <!-- ==============================================
+         CAJÓN DE COLECCIÓN DESLIZABLE (MOCHILA IZQUIERDA)
+         ============================================= -->
+    <div id="collection-drawer" class="fixed top-0 left-0 h-full w-[310px] md:w-[350px] bg-gradient-to-b from-emerald-50 to-emerald-100/90 border-r-4 border-emerald-800 shadow-[8px_0_24px_rgba(0,0,0,0.15)] transform -translate-x-full transition-transform duration-300 ease-out z-50 flex flex-col">
+        
+        <!-- Cabecera del Cajón -->
+        <div class="wood-panel p-4 text-white flex items-center justify-between shadow-md">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-toolbox text-yellow-300 text-lg"></i>
+                <h3 class="font-black text-sm md:text-base tracking-wider uppercase">My Adventure Backpack</h3>
+            </div>
+            <button onclick="toggleCollectionDrawer()" class="bg-amber-500 hover:bg-amber-400 text-white rounded-full w-8 h-8 flex items-center justify-center border-2 border-white transition-all transform hover:scale-110 active:scale-90">
+                <i class="fa-solid fa-arrow-left text-xs"></i>
+            </button>
+        </div>
+
+        <!-- Cuerpo del Cajón (Scrollable Vertical Táctil) -->
+        <div class="flex-1 custom-scroll p-4 space-y-3" style="touch-action: pan-y;">
+
+            <!-- SECCIÓN 1: PROGRESO GENERAL (Acordeón) -->
+            <div class="bg-white border-2 border-emerald-700 rounded-2xl overflow-hidden shadow-sm">
+                <button onclick="toggleAccordion('acc-progress')" class="w-full flex items-center justify-between p-3 bg-emerald-50 text-emerald-950 font-black text-sm uppercase tracking-wider border-b border-emerald-200">
+                    <span class="flex items-center gap-2"><i class="fa-solid fa-chart-line text-emerald-600"></i> My Progress</span>
+                    <i id="chevron-acc-progress" class="fa-solid fa-chevron-up text-emerald-600 transition-transform"></i>
+                </button>
+                <div id="acc-progress" class="p-3 space-y-3">
+                    <div class="flex justify-between items-center bg-emerald-100/50 p-2 rounded-xl border border-emerald-100">
+                        <span class="text-xs font-bold text-emerald-900">Total Stars:</span>
+                        <div class="flex items-center gap-1 text-xs font-black text-amber-950">
+                            <i class="fa-solid fa-star text-yellow-500"></i>
+                            <span class="stars-acc-counter">0</span>
+                        </div>
+                    </div>
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-[11px] font-bold text-emerald-900">
+                            <span>Adventure Progress:</span>
+                            <span id="progress-percentage">0/44</span>
+                        </div>
+                        <div class="w-full bg-emerald-200/50 rounded-full h-3 border border-emerald-300 shadow-inner overflow-hidden">
+                            <div id="progress-bar-fill" class="bg-emerald-500 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 2: CARPETA DE PRÁCTICA / REPASO (Acordeón) -->
+            <div class="bg-white border-2 border-emerald-700 rounded-2xl overflow-hidden shadow-sm">
+                <button onclick="toggleAccordion('acc-practice')" class="w-full flex items-center justify-between p-3 bg-emerald-50 text-emerald-950 font-black text-sm uppercase tracking-wider border-b border-emerald-200">
+                    <span class="flex items-center gap-2"><i class="fa-solid fa-folder-open text-emerald-600"></i> Practice Room</span>
+                    <i id="chevron-acc-practice" class="fa-solid fa-chevron-down text-emerald-600 transition-transform"></i>
+                </button>
+                <div id="acc-practice" class="p-3 hidden space-y-2">
+                    <p class="text-xs font-bold text-emerald-800/80 leading-relaxed mb-1">Add tricky words here to practice them again anytime!</p>
+                    <div id="practice-animals-container" class="grid grid-cols-3 gap-1.5 max-h-[150px] overflow-y-auto pr-1">
+                        <!-- Se llena dinámicamente -->
+                        <p id="practice-empty-placeholder" class="text-center py-4 text-xs font-bold text-emerald-900/50 col-span-3">No words added yet 📂</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 3: ÁLBUM DE COLECCIÓN (Acordeón - Sin Nombres de Animales) -->
+            <div class="bg-white border-2 border-emerald-700 rounded-2xl overflow-hidden shadow-sm">
+                <button onclick="toggleAccordion('acc-album')" class="w-full flex items-center justify-between p-3 bg-emerald-50 text-emerald-950 font-black text-sm uppercase tracking-wider border-b border-emerald-200">
+                    <span class="flex items-center gap-2"><i class="fa-solid fa-images text-emerald-600"></i> Collection Album</span>
+                    <i id="chevron-acc-album" class="fa-solid fa-chevron-down text-emerald-600 transition-transform"></i>
+                </button>
+                <div id="acc-album" class="p-3 hidden space-y-2">
+                    <div class="flex justify-between items-center text-[10px] font-bold text-emerald-800 mb-1">
+                        <span>Unlocked Stickers:</span>
+                        <span id="album-counter-unlocked">0 / 44</span>
+                    </div>
+                    <!-- Contenedor del Álbum del Progreso Coleccionable -->
+                    <div id="album-grid" class="grid grid-cols-3 gap-2 max-h-[220px] overflow-y-auto pr-1">
+                        <!-- Se auto-rellena dinámicamente con emojis, sin nombres -->
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Fondo Oscuro para cuando se abra el Cajón Deslizable -->
+    <div id="drawer-overlay" onclick="toggleCollectionDrawer()" class="fixed inset-0 bg-black/40 backdrop-blur-xs hidden z-40 transition-opacity"></div>
+
+    <!-- JAVASCRIPT CON LA LÓGICA COMPLETA DEL JUEGO -->
+    <script>
+        // LISTADO OFICIAL DE ANIMALES (44 Elementos)
+        const animalsData = [
+            // FÁCILES (3 Letras)
+            { id: 1, word: 'cat', spanish: 'gato', emoji: '🐱', sound: 'meow', phonetic: '/kæt/', level: 'easy' },
+            { id: 2, word: 'dog', spanish: 'perro', emoji: '🐶', sound: 'woof', phonetic: '/dɒɡ/', level: 'easy' },
+            { id: 3, word: 'pig', spanish: 'cerdo', emoji: '🐷', sound: 'oink', phonetic: '/pɪɡ/', level: 'easy' },
+            { id: 4, word: 'cow', spanish: 'vaca', emoji: '🐮', sound: 'moo', phonetic: '/kaʊ/', level: 'easy' },
+            { id: 5, word: 'hen', spanish: 'gallina', emoji: '🐔', sound: 'cluck', phonetic: '/hen/', level: 'easy' },
+            { id: 6, word: 'fox', spanish: 'zorro', emoji: '🦊', sound: 'ringding', phonetic: '/fɒks/', level: 'easy' },
+            { id: 7, word: 'bee', spanish: 'abeja', emoji: '🐝', sound: 'buzz', phonetic: '/biː/', level: 'easy' },
+            { id: 8, word: 'owl', spanish: 'búho', emoji: '🦉', sound: 'hoot', phonetic: '/aʊl/', level: 'easy' },
+            { id: 9, word: 'bat', spanish: 'murciélago', emoji: '🦇', sound: 'screech', phonetic: '/bæt/', level: 'easy' },
+            { id: 10, word: 'ant', spanish: 'hormiga', emoji: '🐜', sound: 'silent', phonetic: '/ænt/', level: 'easy' },
+
+            // MEDIOS (4 Letras)
+            { id: 11, word: 'lion', spanish: 'león', emoji: '🦁', sound: 'roar', phonetic: '/ˈlaɪ.ən/', level: 'medium' },
+            { id: 12, word: 'frog', spanish: 'rana', emoji: '🐸', sound: 'croak', phonetic: '/frɒɡ/', level: 'medium' },
+            { id: 13, word: 'duck', spanish: 'pato', emoji: '🦆', sound: 'quack', phonetic: '/dʌk/', level: 'medium' },
+            { id: 14, word: 'fish', spanish: 'pez', emoji: '🐟', sound: 'blub', phonetic: '/fɪʃ/', level: 'medium' },
+            { id: 15, word: 'bear', spanish: 'oso', emoji: '🐻', sound: 'growl', phonetic: '/beər/', level: 'medium' },
+            { id: 16, word: 'bird', spanish: 'pájaro', emoji: '🐦', sound: 'tweet', phonetic: '/bɜːd/', level: 'medium' },
+            { id: 17, word: 'crab', spanish: 'cangrejo', emoji: '🦀', sound: 'snip', phonetic: '/kræb/', level: 'medium' },
+            { id: 18, word: 'deer', spanish: 'ciervo', emoji: '🦌', sound: 'grunt', phonetic: '/dɪər/', level: 'medium' },
+            { id: 19, word: 'goat', spanish: 'cabra', emoji: '🐐', sound: 'bleat', phonetic: '/ɡəʊt/', level: 'medium' },
+            { id: 20, word: 'lamb', spanish: 'cordero', emoji: '🐑', sound: 'baa', phonetic: '/læm/', level: 'medium' },
+            { id: 21, word: 'wolf', spanish: 'lobo', emoji: '🐺', sound: 'howl', phonetic: '/wʊlf/', level: 'medium' },
+            { id: 22, word: 'swan', spanish: 'cisne', emoji: '🦢', sound: 'honk', phonetic: '/swɒn/', level: 'medium' },
+
+            // DIFICILES (5 o más Letras)
+            { id: 23, word: 'sheep', spanish: 'oveja', emoji: '🐑', sound: 'baa', phonetic: '/ʃiːp/', level: 'hard' },
+            { id: 24, word: 'tiger', spanish: 'tigre', emoji: '🐯', sound: 'growl', phonetic: '/ˈtaɪ.ɡər/', level: 'hard' },
+            { id: 25, word: 'zebra', spanish: 'cebra', emoji: '🦓', sound: 'neigh', phonetic: '/ˈziː.brə/', level: 'hard' },
+            { id: 26, word: 'shark', spanish: 'tiburón', emoji: '🦈', sound: 'splash', phonetic: '/ʃɑːk/', level: 'hard' },
+            { id: 27, word: 'horse', spanish: 'caballo', emoji: '🐴', sound: 'neigh', phonetic: '/hɔːs/', level: 'hard' },
+            { id: 28, word: 'monkey', spanish: 'mono', emoji: '🐵', sound: 'chatter', phonetic: '/ˈmʌŋ.ki/', level: 'hard' },
+            { id: 29, word: 'rabbit', spanish: 'conejo', emoji: '🐰', sound: 'thump', phonetic: '/ˈræb.ɪt/', level: 'hard' },
+            { id: 30, word: 'turtle', spanish: 'tortuga', emoji: '🐢', sound: 'silent', phonetic: '/ˈtɜː.təl/', level: 'hard' },
+            { id: 31, word: 'camel', spanish: 'camello', emoji: '🐪', sound: 'grunt', phonetic: '/ˈkæm.əl/', level: 'hard' },
+            { id: 32, word: 'panda', spanish: 'panda', emoji: '🐼', sound: 'squeak', phonetic: '/ˈpæn.də/', level: 'hard' },
+            { id: 33, word: 'koala', spanish: 'koala', emoji: '🐨', sound: 'grunt', phonetic: '/kəʊˈɑː.lə/', level: 'hard' },
+            { id: 34, word: 'mouse', spanish: 'ratón', emoji: '🐭', sound: 'squeak', phonetic: '/maʊs/', level: 'hard' },
+            { id: 35, word: 'whale', spanish: 'ballena', emoji: '🐳', sound: 'sing', phonetic: '/weɪl/', level: 'hard' },
+            { id: 36, word: 'dolphin', spanish: 'delfín', emoji: '🐬', sound: 'click', phonetic: '/ˈdɒl.fɪn/', level: 'hard' },
+            { id: 37, word: 'penguin', spanish: 'pingüino', emoji: '🐧', sound: 'honk', phonetic: '/ˈpeŋ.ɡwɪn/', level: 'hard' },
+            { id: 38, word: 'giraffe', spanish: 'jirafa', emoji: '🦒', sound: 'hum', phonetic: '/dʒɪˈrɑːf/', level: 'hard' },
+            { id: 39, word: 'chicken', spanish: 'pollo', emoji: '🐥', sound: 'peep', phonetic: '/ˈtʃɪk.ɪn/', level: 'hard' },
+            { id: 40, word: 'elephant', spanish: 'elefante', emoji: '🐘', sound: 'trumpet', phonetic: '/ˈel.ɪ.fənt/', level: 'hard' },
+            { id: 41, word: 'octopus', spanish: 'pulpo', emoji: '🐙', sound: 'bubble', phonetic: '/ˈɒk.tə.pəs/', level: 'hard' },
+            { id: 42, word: 'butterfly', spanish: 'mariposa', emoji: '🦋', sound: 'flutter', phonetic: '/ˈbʌt.ə.flaɪ/', level: 'hard' },
+            { id: 43, word: 'squirrel', spanish: 'ardilla', emoji: '🐿', sound: 'chatter', phonetic: '/ˈskwɪr.əl/', level: 'hard' },
+            { id: 44, word: 'flamingo', spanish: 'flamenco', emoji: '🦩', sound: 'squawk', phonetic: '/fləˈmɪŋ.ɡəʊ/', level: 'hard' }
+        ];
+
+        // VARIABLES DE ESTADO DEL JUEGO
+        let activeGameMode = "spelling"; // "spelling" | "speaking" | "writing"
+        let currentGameProgressList = []; // Orden de IDs de juego aleatorio asignado
+        
+        // INDICES DE PROGRESO INDEPENDIENTES PARA CADA MODO DE JUEGO
+        let spellingProgressIndex = 0;
+        let speakingProgressIndex = 0;
+        let writingProgressIndex = 0;
+
+        let activeAnimal = null; // Instancia cargada actual (según el modo de juego activo)
+
+        // Almacenamientos persistentes
+        let starsCount = 0;
+        let solvedAnimalsList = []; // Lista de IDs de animales ya completados por el jugador
+        let practiceFolderList = []; // Lista de IDs añadidos para repaso
+
+        // Elementos de arrastre para el spelling
+        let dragSourceElement = null;
+
+        // Estado del micrófono
+        let audioRecognitionInstance = null;
+        let isAudioRecording = false;
+
+        // INICIALIZADOR PRINCIPAL DEL JUEGO
+        window.onload = function() {
+            // Cargar datos locales guardados
+            starsCount = parseInt(localStorage.getItem('aswa_stars_count')) || 0;
+            solvedAnimalsList = JSON.parse(localStorage.getItem('aswa_solved_list')) || [];
+            practiceFolderList = JSON.parse(localStorage.getItem('aswa_practice_list')) || [];
+
+            // Dibujar el título completo original animado con letras saltarinas
+            renderBouncingHeaderTitle("Learning.land");
+
+            // Obtener o generar la secuencia de progreso aleatoria única para este jugador
+            let cachedOrder = JSON.parse(localStorage.getItem('aswa_random_game_order'));
+            if (cachedOrder && cachedOrder.length === animalsData.length) {
+                currentGameProgressList = cachedOrder;
+            } else {
+                generateNewRandomGameSequence();
+            }
+
+            // Inicializar los índices independientes para cada modo de juego de forma desacoplada
+            initializeIndependentProgressIndices();
+
+            // Sincronizar UI de inicio
+            updateGeneralCountersUI();
+            buildCollectionAlbumGrid();
+            updatePracticeRoomListUI();
+
+            // Cargar animal inicial activo según el modo seleccionado
+            loadActiveAnimalData();
+
+            // Configurar teclado de escritura en pantalla
+            buildKidsVirtualKeyboard();
+        };
+
+        // Genera una secuencia del 1 al 44 completamente mezclada y la guarda
+        function generateNewRandomGameSequence() {
+            let sequentialIds = animalsData.map(a => a.id);
+            // Mezclado Fisher-Yates
+            for (let i = sequentialIds.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [sequentialIds[i], sequentialIds[j]] = [sequentialIds[j], sequentialIds[i]];
+            }
+            currentGameProgressList = sequentialIds;
+            localStorage.setItem('aswa_random_game_order', JSON.stringify(currentGameProgressList));
+        }
+
+        // Inicializa y desfasa los índices para que empiecen en animales diferentes
+        function initializeIndependentProgressIndices() {
+            // Cargar índice de Spelling
+            spellingProgressIndex = parseInt(localStorage.getItem('aswa_spelling_index'));
+            if (isNaN(spellingProgressIndex)) {
+                spellingProgressIndex = 0;
+            }
+
+            // Cargar índice de Speaking (desfase +1 por defecto para evitar duplicación inicial)
+            speakingProgressIndex = parseInt(localStorage.getItem('aswa_speaking_index'));
+            if (isNaN(speakingProgressIndex)) {
+                speakingProgressIndex = 1;
+            }
+
+            // Cargar índice de Writing (desfase +2 por defecto para evitar duplicación inicial)
+            writingProgressIndex = parseInt(localStorage.getItem('aswa_writing_index'));
+            if (isNaN(writingProgressIndex)) {
+                writingProgressIndex = 2;
+            }
+
+            // Control de límites (Wrap-around)
+            spellingProgressIndex = spellingProgressIndex % currentGameProgressList.length;
+            speakingProgressIndex = speakingProgressIndex % currentGameProgressList.length;
+            writingProgressIndex = writingProgressIndex % currentGameProgressList.length;
+        }
+
+        // CARGADOR DEL ANIMAL ACTUAL (BASADO EN EL MODO ACTIVO)
+        function loadActiveAnimalData() {
+            let currentIndex = 0;
+            if (activeGameMode === "spelling") {
+                currentIndex = spellingProgressIndex;
+            } else if (activeGameMode === "speaking") {
+                currentIndex = speakingProgressIndex;
+            } else if (activeGameMode === "writing") {
+                currentIndex = writingProgressIndex;
+            }
+
+            const animalId = currentGameProgressList[currentIndex];
+            activeAnimal = animalsData.find(a => a.id === animalId);
+
+            if (!activeAnimal) return;
+
+            // 1. Sincronizar datos del apartado SPELLING
+            if (activeGameMode === "spelling") {
+                document.getElementById('animal-display-emoji').innerText = activeAnimal.emoji;
+                document.getElementById('animal-difficulty-badge').innerText = activeAnimal.level.toUpperCase();
+
+                // Ajuste de colores en base a dificultad
+                const badge = document.getElementById('animal-difficulty-badge');
+                if (activeAnimal.level === 'easy') {
+                    badge.className = "absolute top-2 left-2 bg-emerald-100 text-emerald-800 rounded-full px-3 py-0.5 font-bold text-xs shadow-inner";
+                } else if (activeAnimal.level === 'medium') {
+                    badge.className = "absolute top-2 left-2 bg-amber-100 text-amber-800 rounded-full px-3 py-0.5 font-bold text-xs shadow-inner";
+                } else {
+                    badge.className = "absolute top-2 left-2 bg-rose-100 text-rose-800 rounded-full px-3 py-0.5 font-bold text-xs shadow-inner";
+                }
+
+                // Inicializar puzzle de deletreo
+                initSpellingPuzzleBoard();
+            }
+
+            // 2. Sincronizar datos del apartado SPEAKING
+            if (activeGameMode === "speaking") {
+                const speakingEmojis = document.querySelectorAll('.speaking-animal-emoji');
+                speakingEmojis.forEach(el => el.innerText = activeAnimal.emoji);
+
+                // Resetear estado de grabación de voz en Speaking
+                resetVoiceRecordingState();
+            }
+
+            // 3. Sincronizar datos del apartado WRITING
+            if (activeGameMode === "writing") {
+                document.getElementById('writing-display-emoji').innerText = activeAnimal.emoji;
+                initWritingGameBoard();
+            }
+
+            // Actualizar álbum destacando el cromo activo actual del modo seleccionado
+            highlightCurrentAlbumItem();
+        }
+
+        // CAMBIAR MODO DE JUEGO (Turnar pestañas Spelling, Speaking, Writing)
+        function setGameMode(mode) {
+            activeGameMode = mode;
+
+            // Ocultar todas las secciones
+            document.getElementById('section-spelling').classList.add('hidden');
+            document.getElementById('section-speaking').classList.add('hidden');
+            document.getElementById('section-writing').classList.add('hidden');
+
+            // Apagar estilos activos de las pestañas
+            const tabs = ['spelling', 'speaking', 'writing'];
+            tabs.forEach(t => {
+                const tabEl = document.getElementById(`tab-${t}`);
+                tabEl.className = "py-1 px-2.5 rounded-lg text-xs font-extrabold text-center transition-all bg-amber-100 text-amber-850 shadow border border-amber-200 hover:scale-105 active:scale-95 flex items-center justify-between gap-1";
+            });
+
+            // Encender la sección y la pestaña correcta
+            if (mode === 'spelling') {
+                document.getElementById('section-spelling').classList.remove('hidden');
+                document.getElementById('tab-spelling').className = "py-1 px-2.5 rounded-lg text-xs font-extrabold text-center transition-all bg-emerald-500 text-white shadow border border-emerald-600 hover:scale-105 active:scale-95 flex items-center justify-between gap-1";
+            } else if (mode === 'speaking') {
+                document.getElementById('section-speaking').classList.remove('hidden');
+                document.getElementById('tab-speaking').className = "py-1 px-2.5 rounded-lg text-xs font-extrabold text-center transition-all bg-amber-500 text-white shadow border border-amber-600 hover:scale-105 active:scale-95 flex items-center justify-between gap-1";
+            } else if (mode === 'writing') {
+                document.getElementById('section-writing').classList.remove('hidden');
+                document.getElementById('tab-writing').className = "py-1 px-2.5 rounded-lg text-xs font-extrabold text-center transition-all bg-indigo-500 text-white shadow border border-indigo-600 hover:scale-105 active:scale-95 flex items-center justify-between gap-1";
+            }
+
+            // Cargar el animal correspondiente a este modo (independiente de los otros)
+            loadActiveAnimalData();
+        }
+
+        // Construye el título con letras saltarinas de forma dinámica
+        function renderBouncingHeaderTitle(text) {
+            const titleContainer = document.getElementById('main-adventure-title');
+            titleContainer.innerHTML = "";
+            text.split("").forEach((char, index) => {
+                const span = document.createElement('span');
+                span.innerText = char === " " ? "\u00A0" : char;
+                span.className = "bouncing-letter text-shadow-sm";
+                // Añadir retardo individual para crear efecto de ola
+                span.style.animationDelay = `${index * 0.08}s`;
+                titleContainer.appendChild(span);
+            });
+        }
+
+        // ==============================================
+        // LÓGICA DE SPELLING (Deletreo - Intacto)
+        // ==============================================
+        function initSpellingPuzzleBoard() {
+            if (!activeAnimal) return;
+
+            const slotsContainer = document.getElementById('spelling-word-slots');
+            const poolContainer = document.getElementById('spelling-pool-letters');
+            
+            slotsContainer.innerHTML = "";
+            poolContainer.innerHTML = "";
+
+            const targetWord = activeAnimal.word.toUpperCase();
+            
+            // 1. Crear casillas de destino
+            for (let i = 0; i < targetWord.length; i++) {
+                const slot = document.createElement('div');
+                slot.className = "w-10 h-10 md:w-12 md:h-12 border-4 border-dashed border-amber-400 bg-white rounded-xl flex items-center justify-center font-black text-lg md:text-xl text-amber-900 transition-all shadow-inner";
+                slot.dataset.expectedLetter = targetWord[i];
+                slot.dataset.filledLetter = "";
+                slot.dataset.index = i;
+
+                // Eventos Drag & Drop
+                slot.addEventListener('dragover', dragOverLetter);
+                slot.addEventListener('drop', dropLetterInSlot);
+                slot.addEventListener('click', returnLetterToPool);
+
+                slotsContainer.appendChild(slot);
+            }
+
+            // 2. Generar pool de letras barajadas
+            let poolLetters = targetWord.split("");
+            // Añadir letras extra de distracción si el nivel es difícil
+            if (activeAnimal.level === 'hard') {
+                const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+                for (let k = 0; k < 2; k++) {
+                    poolLetters.push(alphabet[Math.floor(Math.random() * alphabet.length)]);
+                }
+            }
+
+            // Mezclar las letras
+            poolLetters.sort(() => Math.random() - 0.5);
+
+            poolLetters.forEach((letter, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "btn-burbuja w-10 h-10 md:w-11 md:h-11 bg-white text-amber-950 font-black text-lg rounded-xl border-2 border-amber-300 hover:bg-amber-100 flex items-center justify-center cursor-grab active:cursor-grabbing select-none";
+                btn.innerText = letter;
+                btn.draggable = true;
+                btn.dataset.letter = letter;
+                btn.dataset.id = `letter-pool-${idx}`;
+
+                // Eventos Drag
+                btn.addEventListener('dragstart', dragStartLetter);
+                btn.addEventListener('click', touchLetterToAutoPlace);
+
+                poolContainer.appendChild(btn);
+            });
+        }
+
+        // Soporte Drag and Drop
+        function dragStartLetter(e) {
+            dragSourceElement = this;
+            e.dataTransfer.setData('text/plain', this.dataset.id);
+        }
+
+        function dragOverLetter(e) {
+            e.preventDefault();
+        }
+
+        function dropLetterInSlot(e) {
+            e.preventDefault();
+            if (!dragSourceElement) return;
+
+            const slot = this;
+            if (slot.dataset.filledLetter !== "") return; // Ya está llena
+
+            const letter = dragSourceElement.innerText;
+            
+            // Colocar letra
+            slot.innerText = letter;
+            slot.dataset.filledLetter = letter;
+            slot.className = "w-10 h-10 md:w-12 md:h-12 border-4 border-solid border-emerald-500 bg-emerald-50 rounded-xl flex items-center justify-center font-black text-lg md:text-xl text-emerald-950 transition-all shadow-md cursor-pointer";
+
+            // Ocultar letra del pool
+            dragSourceElement.classList.add('invisible');
+            dragSourceElement = null;
+
+            checkSpellingWinCondition();
+        }
+
+        // Tocar letra en el pool para colocarla en el primer espacio libre automáticamente
+        function touchLetterToAutoPlace() {
+            const letter = this.innerText;
+            const slots = document.querySelectorAll('#spelling-word-slots > div');
+            
+            let emptySlot = null;
+            for (let slot of slots) {
+                if (slot.dataset.filledLetter === "") {
+                    emptySlot = slot;
+                    break;
+                }
+            }
+
+            if (emptySlot) {
+                emptySlot.innerText = letter;
+                emptySlot.dataset.filledLetter = letter;
+                emptySlot.className = "w-10 h-10 md:w-12 md:h-12 border-4 border-solid border-emerald-500 bg-emerald-50 rounded-xl flex items-center justify-center font-black text-lg md:text-xl text-emerald-950 transition-all shadow-md cursor-pointer";
+                
+                this.classList.add('invisible');
+                checkSpellingWinCondition();
+            }
+        }
+
+        // Devolver una letra al pool si se toca la casilla ocupada
+        function returnLetterToPool() {
+            if (this.dataset.filledLetter === "") return;
+
+            const letterToReturn = this.dataset.filledLetter;
+            this.innerText = "";
+            this.dataset.filledLetter = "";
+            this.className = "w-10 h-10 md:w-12 md:h-12 border-4 border-dashed border-amber-400 bg-white rounded-xl flex items-center justify-center font-black text-lg md:text-xl text-amber-900 transition-all shadow-inner";
+
+            // Buscar la letra en el pool que estaba invisible para volverla a mostrar
+            const poolButtons = document.querySelectorAll('#spelling-pool-letters > button');
+            for (let btn of poolButtons) {
+                if (btn.dataset.letter === letterToReturn && btn.classList.contains('invisible')) {
+                    btn.classList.remove('invisible');
+                    break;
+                }
+            }
+        }
+
+        // Comprueba si se ha completado la palabra correctamente
+        function checkSpellingWinCondition() {
+            const slots = document.querySelectorAll('#spelling-word-slots > div');
+            let builtWord = "";
+            let expectedWord = "";
+            let allFilled = true;
+
+            slots.forEach(slot => {
+                builtWord += slot.dataset.filledLetter;
+                expectedWord += slot.dataset.expectedLetter;
+                if (slot.dataset.filledLetter === "") allFilled = false;
+            });
+
+            if (allFilled) {
+                if (builtWord === expectedWord) {
+                    playSuccessAchievement();
+                }
+            }
+        }
+
+        function skipSpellingTask() {
+            moveToNextAnimalTask();
+        }
+
+        // ==============================================
+        // LÓGICA DE SPEAKING (Audio de Voz - Intacto)
+        // ==============================================
+        function toggleSpeakingRecognition() {
+            if (isAudioRecording) {
+                stopSpeakingAudioCapture();
+            } else {
+                startSpeakingAudioCapture();
+            }
+        }
+
+        function startSpeakingAudioCapture() {
+            if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+                return;
+            }
+
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            audioRecognitionInstance = new SpeechRecognition();
+            audioRecognitionInstance.lang = 'en-US';
+            audioRecognitionInstance.interimResults = false;
+            audioRecognitionInstance.maxAlternatives = 1;
+
+            audioRecognitionInstance.onstart = function() {
+                isAudioRecording = true;
+                document.getElementById('speaking-mic-icon').className = "fa-solid fa-microphone-lines text-xl text-red-500 animate-ping";
+                document.getElementById('speaking-btn-text').innerText = "Recording... Stop 🛑";
+                document.getElementById('soundwave-container').classList.remove('hidden');
+                document.getElementById('speaking-feedback-prompt').innerText = "We are listening! Pronounce now...";
+            };
+
+            audioRecognitionInstance.onerror = function() {
+                stopSpeakingAudioCapture();
+            };
+
+            audioRecognitionInstance.onend = function() {
+                stopSpeakingAudioCapture();
+            };
+
+            audioRecognitionInstance.onresult = function(event) {
+                const spokenResult = event.results[0][0].transcript.toLowerCase().trim();
+                const targetWord = activeAnimal.word.toLowerCase();
+
+                // Analizar coincidencia aproximada
+                if (spokenResult.includes(targetWord) || targetWord.includes(spokenResult)) {
+                    playSuccessAchievement();
+                }
+            };
+
+            audioRecognitionInstance.start();
+        }
+
+        function stopSpeakingAudioCapture() {
+            if (audioRecognitionInstance) {
+                audioRecognitionInstance.stop();
+                audioRecognitionInstance = null;
+            }
+            resetVoiceRecordingState();
+        }
+
+        function resetVoiceRecordingState() {
+            isAudioRecording = false;
+            const micIcon = document.getElementById('speaking-mic-icon');
+            if (micIcon) micIcon.className = "fa-solid fa-microphone text-xl animate-pulse";
+            const btnText = document.getElementById('speaking-btn-text');
+            if (btnText) btnText.innerText = "Speak now! 🎙️";
+            const soundwave = document.getElementById('soundwave-container');
+            if (soundwave) soundwave.classList.add('hidden');
+            const feedback = document.getElementById('speaking-feedback-prompt');
+            if (feedback) feedback.innerText = "Tap the button and speak clearly!";
+        }
+
+        function skipSpeakingTask() {
+            moveToNextAnimalTask();
+        }
+
+        // ==============================================
+        // LÓGICA DE WRITING (Escritura - Simplificado)
+        // ==============================================
+        let writingActivityType = "fill"; // "fill" o "dictation"
+
+        function initWritingGameBoard() {
+            if (!activeAnimal) return;
+
+            const targetWord = activeAnimal.word.toUpperCase();
+            const container = document.getElementById('writing-word-display');
+            container.innerHTML = "";
+
+            // Determinar tipo de ejercicio al azar
+            writingActivityType = Math.random() > 0.5 ? "fill" : "dictation";
+
+            const dictLabel = document.getElementById('writing-activity-label');
+            const cardImg = document.getElementById('writing-display-emoji');
+
+            if (writingActivityType === "dictation") {
+                dictLabel.innerText = "MYSTERY DICTATION";
+                dictLabel.className = "absolute top-2 left-2 bg-indigo-600 text-white rounded-full px-3 py-0.5 font-bold text-xs shadow-md";
+            } else {
+                dictLabel.innerText = "FILL THE BLANKS";
+                dictLabel.className = "absolute top-2 left-2 bg-amber-500 text-white rounded-full px-3 py-0.5 font-bold text-xs shadow-md";
+            }
+
+            // Siempre ocultar el animal con un signo de interrogación al inicio
+            if (cardImg) {
+                cardImg.innerText = "❓";
+            }
+
+            // Crear el visor de escritura
+            for (let i = 0; i < targetWord.length; i++) {
+                const charBox = document.createElement('div');
+                charBox.className = "w-9 h-9 md:w-11 md:h-11 border-b-4 border-indigo-700 font-black text-lg md:text-xl text-indigo-950 flex items-center justify-center transition-all bg-indigo-50/50 rounded-t-lg";
+                
+                if (writingActivityType === "fill") {
+                    // Ocultar vocales o letras pares
+                    if (i % 2 === 1) {
+                        charBox.innerText = "_";
+                        charBox.dataset.expectedChar = targetWord[i];
+                        charBox.dataset.isBlank = "true";
+                    } else {
+                        charBox.innerText = targetWord[i];
+                        charBox.dataset.expectedChar = targetWord[i];
+                        charBox.dataset.isBlank = "false";
+                        charBox.className = "w-9 h-9 md:w-11 md:h-11 font-black text-lg md:text-xl text-indigo-900 opacity-60 flex items-center justify-center transition-all";
+                    }
+                } else {
+                    // Dictado completo oculto
+                    charBox.innerText = "_";
+                    charBox.dataset.expectedChar = targetWord[i];
+                    charBox.dataset.isBlank = "true";
+                }
+                charBox.id = `write-box-${i}`;
+                container.appendChild(charBox);
+            }
+
+            // Habilitar el foco oculto de entrada para teclados físicos de PC
+            const hInput = document.getElementById('writing-hidden-input');
+            hInput.value = "";
+            hInput.focus();
+            hInput.oninput = function(e) {
+                handleWritingKeyPress(e.target.value.toUpperCase());
+                e.target.value = ""; // Limpiar
+            };
+        }
+
+        // Construir teclado virtual
+        function buildKidsVirtualKeyboard() {
+            const rows = [
+                ["Q","W","E","R","T","Y","U","I","O","P"],
+                ["A","S","D","F","G","H","J","K","L"],
+                ["Z","X","C","V","B","N","M", "⌫"]
+            ];
+
+            rows.forEach((row, rowIdx) => {
+                const container = document.getElementById(`keyboard-row-${rowIdx + 1}`);
+                container.innerHTML = "";
+                row.forEach(key => {
+                    const btn = document.createElement('button');
+                    btn.innerText = key;
+                    if (key === "⌫") {
+                        btn.className = "bg-rose-500 hover:bg-rose-400 text-white font-extrabold text-sm rounded-xl py-2 flex items-center justify-center shadow-md active:scale-90 transition-all col-span-2";
+                        btn.onclick = eraseLastWritingChar;
+                    } else {
+                        btn.className = "bg-white border-2 border-indigo-200 text-indigo-950 font-black text-xs md:text-sm rounded-lg py-2.5 shadow-sm hover:bg-indigo-100 active:scale-90 transition-all";
+                        btn.onclick = () => typeWritingChar(key);
+                    }
+                    container.appendChild(btn);
+                });
+            });
+        }
+
+        function typeWritingChar(char) {
+            const targetWord = activeAnimal.word.toUpperCase();
+            
+            // Buscar la primera casilla en blanco ("_") vacía y rellenarla
+            for (let i = 0; i < targetWord.length; i++) {
+                const box = document.getElementById(`write-box-${i}`);
+                if (box.dataset.isBlank === "true" && box.innerText === "_") {
+                    box.innerText = char;
+                    box.classList.add('text-indigo-600', 'scale-110');
+                    setTimeout(() => box.classList.remove('scale-110'), 150);
+                    break;
+                }
+            }
+            checkWritingWinCondition();
+        }
+
+        function eraseLastWritingChar() {
+            const targetWord = activeAnimal.word.toUpperCase();
+            // Buscar la última casilla con una letra insertada por el usuario para borrarla
+            for (let i = targetWord.length - 1; i >= 0; i--) {
+                const box = document.getElementById(`write-box-${i}`);
+                if (box.dataset.isBlank === "true" && box.innerText !== "_") {
+                    box.innerText = "_";
+                    box.classList.remove('text-indigo-600');
+                    break;
+                }
+            }
+
+            // Al borrar, aseguramos que se mantenga el signo de interrogación
+            const writingEmoji = document.getElementById('writing-display-emoji');
+            if (writingEmoji) {
+                writingEmoji.innerText = "❓";
+            }
+        }
+
+        function handleWritingKeyPress(inputText) {
+            if (inputText.length > 0) {
+                const char = inputText[inputText.length - 1];
+                if (char >= "A" && char <= "Z") {
+                    typeWritingChar(char);
+                }
+            }
+        }
+
+        // Monitorear teclas de borrado físicas en PC
+        document.addEventListener('keydown', function(e) {
+            if (activeGameMode === "writing") {
+                if (e.key === "Backspace") {
+                    eraseLastWritingChar();
+                } else if (e.key.length === 1) {
+                    const char = e.key.toUpperCase();
+                    if (char >= "A" && char <= "Z") {
+                        typeWritingChar(char);
+                    }
+                }
+            }
+        });
+
+        function checkWritingWinCondition() {
+            const targetWord = activeAnimal.word.toUpperCase();
+            let builtWord = "";
+            let complete = true;
+
+            for (let i = 0; i < targetWord.length; i++) {
+                const box = document.getElementById(`write-box-${i}`);
+                if (box.innerText === "_") {
+                    complete = false;
+                }
+                builtWord += box.innerText;
+            }
+
+            const writingEmoji = document.getElementById('writing-display-emoji');
+
+            if (complete) {
+                if (builtWord === targetWord) {
+                    playSuccessAchievement();
+                } else {
+                    if (writingEmoji) writingEmoji.innerText = "❓";
+                }
+            } else {
+                if (writingEmoji) writingEmoji.innerText = "❓";
+            }
+        }
+
+        function skipWritingTask() {
+            moveToNextAnimalTask();
+        }
+
+        // ==============================================
+        // EFECTOS DE AUDIO Y LOGROS (TTS Nativo)
+        // ==============================================
+        function speakCorrectWord(phrase) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(phrase);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.85;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        function playActiveAnimalSound() {
+            if (activeAnimal) {
+                speakCorrectWord(activeAnimal.word);
+            }
+        }
+
+        function playSuccessAchievement() {
+            // Recompensa de Estrellas
+            starsCount += 5;
+            localStorage.setItem('aswa_stars_count', starsCount);
+
+            // Guardar progreso global del animal si no estaba resuelto
+            if (!solvedAnimalsList.includes(activeAnimal.id)) {
+                solvedAnimalsList.push(activeAnimal.id);
+                localStorage.setItem('aswa_solved_list', JSON.stringify(solvedAnimalsList));
+            }
+
+            // Si estamos en modo de escritura y la palabra está correcta, revelamos el emoji real del animal
+            if (activeGameMode === "writing") {
+                const writingEmoji = document.getElementById('writing-display-emoji');
+                if (writingEmoji && activeAnimal) {
+                    writingEmoji.innerText = activeAnimal.emoji;
+                    // Pequeño efecto visual de celebración al revelarlo
+                    writingEmoji.classList.add('scale-125');
+                    setTimeout(() => {
+                        writingEmoji.classList.remove('scale-125');
+                    }, 500);
+                }
+            }
+
+            // Sincronizar UI
+            updateGeneralCountersUI();
+            updateCollectionAlbumProgressUI();
+
+            // Sonido de victoria por voz
+            speakCorrectWord(`Great! ${activeAnimal.word}!`);
+
+            // Avanzar al siguiente animal en el modo de juego activo
+            setTimeout(() => {
+                moveToNextAnimalTask();
+            }, 2000);
+        }
+
+        // Avanzar el índice correspondiente únicamente al modo de juego activo
+        function moveToNextAnimalTask() {
+            if (activeGameMode === "spelling") {
+                spellingProgressIndex = (spellingProgressIndex + 1) % currentGameProgressList.length;
+                localStorage.setItem('aswa_spelling_index', spellingProgressIndex);
+            } else if (activeGameMode === "speaking") {
+                speakingProgressIndex = (speakingProgressIndex + 1) % currentGameProgressList.length;
+                localStorage.setItem('aswa_speaking_index', speakingProgressIndex);
+            } else if (activeGameMode === "writing") {
+                writingProgressIndex = (writingProgressIndex + 1) % currentGameProgressList.length;
+                localStorage.setItem('aswa_writing_index', writingProgressIndex);
+            }
+
+            loadActiveAnimalData();
+        }
+
+        // ==============================================
+        // CONTROL DE INTERFAZ Y CONTADORES
+        // ==============================================
+        function updateGeneralCountersUI() {
+            document.getElementById('stars-counter').innerText = starsCount;
+            
+            const starCountersInDrawer = document.querySelectorAll('.stars-acc-counter');
+            starCountersInDrawer.forEach(el => el.innerText = starsCount);
+
+            // Barra de progreso de la Aventura
+            document.getElementById('progress-percentage').innerText = `${solvedAnimalsList.length} / 44`;
+            const fillPct = (solvedAnimalsList.length / 44) * 100;
+            document.getElementById('progress-bar-fill').style.width = `${fillPct}%`;
+        }
+
+        // Alternar el cajón de la izquierda
+        function toggleCollectionDrawer() {
+            const drawer = document.getElementById('collection-drawer');
+            const overlay = document.getElementById('drawer-overlay');
+
+            if (drawer.classList.contains('-translate-x-full')) {
+                drawer.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                drawer.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        // Lógica de acordeones colapsables para ahorrar espacio en la mochila
+        function toggleAccordion(accId) {
+            const acc = document.getElementById(accId);
+            const chevron = document.getElementById(`chevron-${accId}`);
+
+            if (acc.classList.contains('hidden')) {
+                acc.classList.remove('hidden');
+                chevron.classList.replace('fa-chevron-down', 'fa-chevron-up');
+            } else {
+                acc.classList.add('hidden');
+                chevron.classList.replace('fa-chevron-up', 'fa-chevron-down');
+            }
+        }
+
+        // CONSTRUCTOR DEL ÁLBUM DE CROMOS FIJOS (Solo Emojis, Sin Nombres)
+        function buildCollectionAlbumGrid() {
+            const albumGrid = document.getElementById('album-grid');
+            albumGrid.innerHTML = "";
+
+            animalsData.forEach(animal => {
+                const item = document.createElement('div');
+                item.id = `album-item-${animal.id}`;
+                item.className = "flex flex-col items-center justify-center p-3 rounded-xl border-2 bg-emerald-50 text-emerald-950 select-none cursor-pointer transition-all";
+                
+                // Evento para cargar el animal directamente desde el álbum AL MODO ACTIVO actual
+                item.onclick = function() {
+                    const idxInRandomSequence = currentGameProgressList.indexOf(animal.id);
+                    if (idxInRandomSequence !== -1) {
+                        // Guardar en el índice del modo activo correspondiente
+                        if (activeGameMode === "spelling") {
+                            spellingProgressIndex = idxInRandomSequence;
+                            localStorage.setItem('aswa_spelling_index', spellingProgressIndex);
+                        } else if (activeGameMode === "speaking") {
+                            speakingProgressIndex = idxInRandomSequence;
+                            localStorage.setItem('aswa_speaking_index', speakingProgressIndex);
+                        } else if (activeGameMode === "writing") {
+                            writingProgressIndex = idxInRandomSequence;
+                            localStorage.setItem('aswa_writing_index', writingProgressIndex);
+                        }
+
+                        loadActiveAnimalData();
+                        toggleCollectionDrawer(); // Cerrar cajón para jugar
+                    }
+                };
+
+                const emojiSpan = document.createElement('span');
+                emojiSpan.innerText = animal.emoji;
+                emojiSpan.className = "text-2xl md:text-3xl drop-shadow-sm";
+
+                item.appendChild(emojiSpan);
+                albumGrid.appendChild(item);
+            });
+
+            updateCollectionAlbumProgressUI();
+        }
+
+        function updateCollectionAlbumProgressUI() {
+            animalsData.forEach(animal => {
+                const item = document.getElementById(`album-item-${animal.id}`);
+                if (!item) return;
+
+                if (solvedAnimalsList.includes(animal.id)) {
+                    // Completado
+                    item.className = "flex flex-col items-center justify-center p-3 rounded-xl border-2 border-emerald-500 bg-emerald-100 text-emerald-950 select-none cursor-pointer transition-all scale-100 opacity-100 shadow-sm hover:scale-105";
+                } else {
+                    // Bloqueado
+                    item.className = "flex flex-col items-center justify-center p-3 rounded-xl border-2 border-emerald-200/50 bg-emerald-200/10 text-emerald-950/20 select-none cursor-pointer transition-all opacity-40 hover:opacity-75";
+                }
+            });
+
+            document.getElementById('album-counter-unlocked').innerText = `${solvedAnimalsList.length} / 44`;
+        }
+
+        function highlightCurrentAlbumItem() {
+            if (!activeAnimal) return;
+
+            // Remover brillo anterior
+            const pastCurrent = document.querySelectorAll('.current-album-item');
+            pastCurrent.forEach(el => {
+                el.classList.remove('current-album-item');
+                const animId = parseInt(el.id.replace('album-item-', ''));
+                if (solvedAnimalsList.includes(animId)) {
+                    el.className = "flex flex-col items-center justify-center p-3 rounded-xl border-2 border-emerald-500 bg-emerald-100 text-emerald-950 select-none cursor-pointer transition-all hover:scale-105";
+                } else {
+                    el.className = "flex flex-col items-center justify-center p-3 rounded-xl border-2 border-emerald-200/50 bg-emerald-200/10 text-emerald-950/20 select-none cursor-pointer transition-all opacity-40 hover:opacity-75";
+                }
+            });
+
+            // Encender el actual correspondiente al modo activo
+            const currentItem = document.getElementById(`album-item-${activeAnimal.id}`);
+            if (currentItem) {
+                currentItem.classList.add('current-album-item');
+                currentItem.classList.remove('opacity-40');
+            }
+        }
+
+        // ==============================================
+        // CARPETA DE PRÁCTICA / REPASO
+        // ==============================================
+        function addCurrentToPracticeFolder() {
+            if (!activeAnimal) return;
+
+            if (practiceFolderList.includes(activeAnimal.id)) {
+                return;
+            }
+
+            practiceFolderList.push(activeAnimal.id);
+            localStorage.setItem('aswa_practice_list', JSON.stringify(practiceFolderList));
+            updatePracticeRoomListUI();
+        }
+
+        function removePracticeAnimal(id) {
+            practiceFolderList = practiceFolderList.filter(item => item !== id);
+            localStorage.setItem('aswa_practice_list', JSON.stringify(practiceFolderList));
+            updatePracticeRoomListUI();
+        }
+
+        function updatePracticeRoomListUI() {
+            const container = document.getElementById('practice-animals-container');
+            const placeholder = document.getElementById('practice-empty-placeholder');
+            
+            // Limpiar anteriores
+            const oldItems = container.querySelectorAll('.practice-tag-item');
+            oldItems.forEach(el => el.remove());
+
+            if (practiceFolderList.length === 0) {
+                placeholder.classList.remove('hidden');
+                return;
+            }
+
+            placeholder.classList.add('hidden');
+
+            practiceFolderList.forEach(id => {
+                const animal = animalsData.find(a => a.id === id);
+                if (!animal) return;
+
+                const wrapper = document.createElement('div');
+                wrapper.className = "practice-tag-item flex flex-col items-center justify-center p-1.5 rounded-lg border border-amber-300 bg-amber-50 relative group cursor-pointer hover:bg-amber-100 transition-all";
+                
+                // Al tocar, lo carga en el juego (en el modo que esté activo)
+                wrapper.onclick = function(e) {
+                    if (e.target.closest('.btn-del-practice')) return;
+
+                    const idx = currentGameProgressList.indexOf(animal.id);
+                    if (idx !== -1) {
+                        if (activeGameMode === "spelling") {
+                            spellingProgressIndex = idx;
+                            localStorage.setItem('aswa_spelling_index', spellingProgressIndex);
+                        } else if (activeGameMode === "speaking") {
+                            speakingProgressIndex = idx;
+                            localStorage.setItem('aswa_speaking_index', speakingProgressIndex);
+                        } else if (activeGameMode === "writing") {
+                            writingProgressIndex = idx;
+                            localStorage.setItem('aswa_writing_index', writingProgressIndex);
+                        }
+
+                        loadActiveAnimalData();
+                        toggleCollectionDrawer();
+                    }
+                };
+
+                const emoji = document.createElement('span');
+                emoji.innerText = animal.emoji;
+                emoji.className = "text-base";
+
+                const word = document.createElement('span');
+                word.innerText = animal.word;
+                word.className = "text-[9px] font-bold uppercase truncate max-w-full text-amber-950";
+
+                const delBtn = document.createElement('button');
+                delBtn.className = "btn-del-practice absolute -top-1 -right-1 bg-rose-500 text-white rounded-full w-4 h-4 flex items-center justify-center text-[8px] border border-white hover:bg-rose-600 transition-all shadow";
+                delBtn.innerHTML = `<i class="fa-solid fa-xmark"></i>`;
+                delBtn.onclick = function() {
+                    removePracticeAnimal(animal.id);
+                };
+
+                wrapper.appendChild(emoji);
+                wrapper.appendChild(word);
+                wrapper.appendChild(delBtn);
+                container.appendChild(wrapper);
+            });
+        }
+    </script>
+</body>
+</html>
