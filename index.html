@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning.land</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka y Nunito (Súper redondeadas y hermosas) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome para iconos infantiles -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Confetti para celebraciones -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #f0fdf4; /* Verde menta claro */
+        }
+
+        .kids-font {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Letras bailarinas con sombras tiernas */
+        .bouncing-letter {
+            display: inline-block;
+            animation: bounceSlow 3s ease-in-out infinite;
+            text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.05);
+        }
+        @keyframes bounceSlow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* Animación Ondulada de las Huellitas */
+        .paw-track {
+            position: absolute;
+            font-size: 1.2rem;
+            color: #d97706; /* color-amber-600 */
+            opacity: 0;
+            animation: pawWalk 4s linear infinite;
+        }
+
+        /* Configuración de tiempos de caminata de huellas */
+        @keyframes pawWalk {
+            0% { opacity: 0; transform: scale(0.6) rotate(-10deg); }
+            15% { opacity: 0.8; transform: scale(1) rotate(10deg); }
+            50% { opacity: 0.8; transform: scale(1) rotate(-10deg); }
+            70% { opacity: 0; transform: scale(0.6) rotate(10deg); }
+            100% { opacity: 0; }
+        }
+
+        /* Posicionamiento ondulado alrededor de Learning.land */
+        .paw-1 { left: 10%; top: -20px; animation-delay: 0s; }
+        .paw-2 { left: 22%; top: -30px; animation-delay: 0.4s; }
+        .paw-3 { left: 35%; top: -25px; animation-delay: 0.8s; }
+        .paw-4 { left: 48%; top: -15px; animation-delay: 1.2s; }
+        .paw-5 { left: 60%; top: -25px; animation-delay: 1.6s; }
+        .paw-6 { left: 72%; top: -35px; animation-delay: 2.0s; }
+        .paw-7 { left: 85%; top: -20px; animation-delay: 2.4s; }
+        
+        .paw-8 { left: 88%; top: 40px; animation-delay: 2.8s; }
+        .paw-9 { left: 78%; top: 55px; animation-delay: 3.2s; }
+        .paw-10 { left: 65%; top: 50px; animation-delay: 3.6s; }
+        .paw-11 { left: 52%; top: 40px; animation-delay: 4.0s; }
+        .paw-12 { left: 38%; top: 52px; animation-delay: 4.4s; }
+        .paw-13 { left: 24%; top: 58px; animation-delay: 4.8s; }
+        .paw-14 { left: 12%; top: 45px; animation-delay: 5.2s; }
+        .paw-15 { left: 5%; top: 15px; animation-delay: 5.6s; }
+
+        /* Estilo del Scroll para evitar bloqueos táctiles */
+        .custom-scroll {
+            overflow-y: auto !important;
+            -webkit-overflow-scrolling: touch;
+            touch-action: pan-y;
+        }
+
+        /* Efecto de pulso en grabación */
+        .record-pulse {
+            animation: pulse-red 1.5s infinite;
+        }
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(239, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+
+        /* Sombras suaves infantiles */
+        .kids-shadow {
+            box-shadow: 0 8px 0px 0px rgba(0, 0, 0, 0.05);
+        }
+        .kids-shadow-lg {
+            box-shadow: 0 12px 0px 0px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased select-none pb-4">
+
+    <!-- CABECERA DE JUEGO MINIMALISTA REESTRUCTURADA -->
+    <header class="w-full max-w-5xl mx-auto px-4 pt-4 pb-2 relative flex flex-col items-center">
+        <!-- Botón Menú Deslizable - ESQUINA SUPERIOR IZQUIERDA -->
+        <button onclick="toggleMenu()" class="absolute left-4 top-4 bg-amber-500 hover:bg-amber-600 text-white rounded-2xl p-4 kids-shadow transition-all flex items-center justify-center text-2xl active:scale-95 active:translate-y-[2px] z-10">
+            <i class="fa-solid fa-backpack mr-2"></i>
+        </button>
+
+        <!-- Estrellas de Puntuación - ESQUINA SUPERIOR DERECHA -->
+        <div class="absolute right-4 top-4 bg-amber-100 border-2 border-amber-300 rounded-2xl px-4 py-1.5 flex items-center gap-1.5 kids-shadow z-10">
+            <span class="text-xl">⭐</span>
+            <span id="star-count-label" class="kids-font text-amber-800 text-xl">0</span>
+        </div>
+
+        <!-- Selector de Dispositivo - DEBAJO DE LAS ESTRELLAS -->
+        <div class="absolute right-4 top-[64px] bg-emerald-100/90 border border-emerald-300 rounded-2xl p-1 flex gap-1 kids-shadow z-10">
+            <button onclick="setDeviceView('computer')" id="btn-device-computer" class="w-9 h-9 rounded-xl flex items-center justify-center transition-all bg-emerald-500 text-white shadow-sm" title="Vista Computadora">
+                <i class="fa-solid fa-desktop text-sm"></i>
+            </button>
+            <button onclick="setDeviceView('tablet')" id="btn-device-tablet" class="w-9 h-9 rounded-xl flex items-center justify-center transition-all text-emerald-800 hover:bg-emerald-200" title="Vista Tablet">
+                <i class="fa-solid fa-tablet-screen-button text-sm"></i>
+            </button>
+            <button onclick="setDeviceView('cellphone')" id="btn-device-cellphone" class="w-9 h-9 rounded-xl flex items-center justify-center transition-all text-emerald-800 hover:bg-emerald-200" title="Vista Celular">
+                <i class="fa-solid fa-mobile-screen-button text-sm"></i>
+            </button>
+        </div>
+
+        <!-- Título Centralizado y Ondulado de Learning.land -->
+        <div class="relative py-4 px-12 text-center max-w-xl">
+            <!-- Huellitas onduladas animadas -->
+            <div class="absolute inset-0 pointer-events-none">
+                <i class="fa-solid fa-paw paw-track paw-1"></i>
+                <i class="fa-solid fa-paw paw-track paw-2"></i>
+                <i class="fa-solid fa-paw paw-track paw-3"></i>
+                <i class="fa-solid fa-paw paw-track paw-4"></i>
+                <i class="fa-solid fa-paw paw-track paw-5"></i>
+                <i class="fa-solid fa-paw paw-track paw-6"></i>
+                <i class="fa-solid fa-paw paw-track paw-7"></i>
+                <i class="fa-solid fa-paw paw-track paw-8"></i>
+                <i class="fa-solid fa-paw paw-track paw-9"></i>
+                <i class="fa-solid fa-paw paw-track paw-10"></i>
+                <i class="fa-solid fa-paw paw-track paw-11"></i>
+                <i class="fa-solid fa-paw paw-track paw-12"></i>
+                <i class="fa-solid fa-paw paw-track paw-13"></i>
+                <i class="fa-solid fa-paw paw-track paw-14"></i>
+                <i class="fa-solid fa-paw paw-track paw-15"></i>
+            </div>
+            
+            <h1 class="kids-font text-4xl md:text-5xl text-amber-700 tracking-wide select-none drop-shadow-sm">
+                <span class="bouncing-letter" style="animation-delay: 0.1s">L</span><span class="bouncing-letter" style="animation-delay: 0.2s">e</span><span class="bouncing-letter" style="animation-delay: 0.3s">a</span><span class="bouncing-letter" style="animation-delay: 0.4s">r</span><span class="bouncing-letter" style="animation-delay: 0.5s">n</span><span class="bouncing-letter" style="animation-delay: 0.6s">i</span><span class="bouncing-letter" style="animation-delay: 0.7s">n</span><span class="bouncing-letter" style="animation-delay: 0.8s">g</span><span class="bouncing-letter text-amber-500" style="animation-delay: 0.9s">.</span><span class="bouncing-letter" style="animation-delay: 1.0s">l</span><span class="bouncing-letter" style="animation-delay: 1.1s">a</span><span class="bouncing-letter" style="animation-delay: 1.2s">n</span><span class="bouncing-letter" style="animation-delay: 1.3s">d</span>
+            </h1>
+            <p class="text-sm text-amber-600 font-semibold uppercase tracking-widest mt-1">Learn English playing</p>
+        </div>
+
+        <!-- Pestañas de Actividades - HORIZONTALMENTE DEBAJO DEL TÍTULO -->
+        <div class="grid grid-cols-2 sm:flex sm:flex-row gap-2 w-full max-w-xl justify-center mt-3 px-2">
+            <button onclick="setGameMode('spelling')" id="tab-spelling" class="kids-font py-2 px-3 rounded-xl shadow-sm text-sm font-bold text-center border-2 transition-all active:scale-95 bg-amber-400 text-amber-950 border-amber-500">
+                🧩 Spelling
+            </button>
+            <button onclick="setGameMode('speaking')" id="tab-speaking" class="kids-font py-2 px-3 rounded-xl shadow-sm text-sm font-bold text-center border-2 transition-all active:scale-95 bg-white text-gray-600 border-gray-200">
+                🎙️ Speaking
+            </button>
+            <button onclick="setGameMode('writing')" id="tab-writing" class="kids-font py-2 px-3 rounded-xl shadow-sm text-sm font-bold text-center border-2 transition-all active:scale-95 bg-white text-gray-600 border-gray-200">
+                ✍️ Writing
+            </button>
+            <button onclick="setGameMode('quiz')" id="tab-quiz" class="kids-font py-2 px-3 rounded-xl shadow-sm text-sm font-bold text-center border-2 transition-all active:scale-95 bg-white text-gray-600 border-gray-200">
+                🎯 Quizz
+            </button>
+        </div>
+    </header>
+
+    <!-- MENÚ DESLIZABLE DE LA IZQUIERDA -->
+    <div id="side-menu" class="fixed inset-y-0 left-0 w-80 bg-gradient-to-b from-amber-50 to-orange-100 shadow-2xl transform -translate-x-full transition-transform duration-300 z-50 flex flex-col">
+        <!-- Cabecera del Menú -->
+        <div class="p-4 bg-amber-500 text-white flex items-center justify-between shadow-md">
+            <span class="kids-font text-xl"><i class="fa-solid fa-backpack mr-2"></i>My Backpack</span>
+            <button onclick="toggleMenu()" class="text-2xl hover:text-amber-200 focus:outline-none">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Lista de Acordeones Deslizable -->
+        <div class="flex-1 overflow-y-auto p-4 space-y-3 custom-scroll">
+            
+            <!-- Acordeón 1: Mi Progreso -->
+            <div class="bg-white rounded-2xl border-2 border-amber-200 shadow-sm overflow-hidden">
+                <button onclick="toggleAccordion('acc-progress')" class="w-full px-4 py-3 flex items-center justify-between bg-amber-50 text-amber-800 font-bold hover:bg-amber-100 transition-colors">
+                    <span class="kids-font">📊 My Progress</span>
+                    <i id="acc-progress-icon" class="fa-solid fa-chevron-up transition-transform"></i>
+                </button>
+                <div id="acc-progress" class="p-4 space-y-3">
+                    <div class="flex justify-between items-center text-sm font-bold text-amber-700">
+                        <span>Unlocked Animals</span>
+                        <span id="progress-text">0 / 44</span>
+                    </div>
+                    <!-- Barra de progreso -->
+                    <div class="w-full bg-amber-100 rounded-full h-4 overflow-hidden border border-amber-200">
+                        <div id="progress-bar-fill" class="bg-gradient-to-r from-amber-400 to-amber-500 h-full w-0 transition-all duration-500"></div>
+                    </div>
+                    <div class="p-3 bg-amber-50 rounded-xl border border-amber-100 text-xs text-amber-800 italic text-center">
+                        Explore Spelling, Speaking, and Writing to complete your Album!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Acordeón 2: Sala de Práctica -->
+            <div class="bg-white rounded-2xl border-2 border-emerald-200 shadow-sm overflow-hidden">
+                <button onclick="toggleAccordion('acc-practice')" class="w-full px-4 py-3 flex items-center justify-between bg-emerald-50 text-emerald-800 font-bold hover:bg-emerald-100 transition-colors">
+                    <span class="kids-font">📁 Practice Room</span>
+                    <i id="acc-practice-icon" class="fa-solid fa-chevron-down transition-transform"></i>
+                </button>
+                <div id="acc-practice" class="p-4 space-y-2 hidden">
+                    <p class="text-xs text-emerald-700 mb-2">Practice words that were marked as "Difficult to say" or "Tricky Spelling" during games.</p>
+                    <div id="practice-list" class="space-y-1.5 max-h-48 overflow-y-auto text-sm">
+                        <!-- Generado por JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Acordeón 3: Álbum de Colección -->
+            <div class="bg-white rounded-2xl border-2 border-blue-200 shadow-sm overflow-hidden">
+                <button onclick="toggleAccordion('acc-album')" class="w-full px-4 py-3 flex items-center justify-between bg-blue-50 text-blue-800 font-bold hover:bg-blue-100 transition-colors">
+                    <span class="kids-font">🦁 Collection Album</span>
+                    <i id="acc-album-icon" class="fa-solid fa-chevron-down transition-transform"></i>
+                </button>
+                <div id="acc-album" class="p-4 hidden">
+                    <p class="text-xs text-blue-700 mb-3 text-center">Tap any unlocked animal sticker to practice it right now!</p>
+                    <div id="album-grid" class="grid grid-cols-3 gap-2">
+                        <!-- Generado dinámicamente por JS (44 animales) -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- ACORDEÓN 4: Tienda de Regalos (Shop) -->
+            <div class="bg-white rounded-2xl border-2 border-violet-200 shadow-sm overflow-hidden">
+                <button onclick="toggleAccordion('acc-shop')" class="w-full px-4 py-3 flex items-center justify-between bg-violet-50 text-violet-800 font-bold hover:bg-violet-100 transition-colors">
+                    <span class="kids-font">🏪 Gift Shop</span>
+                    <i id="acc-shop-icon" class="fa-solid fa-chevron-down transition-transform"></i>
+                </button>
+                <div id="acc-shop" class="p-4 hidden space-y-3">
+                    <p class="text-xs text-violet-700 mb-2 text-center font-bold">Use your stars ⭐ to dress your active animal!</p>
+                    <div id="shop-items-list" class="space-y-2 max-h-60 overflow-y-auto custom-scroll">
+                        <!-- Generado dinámicamente por JS -->
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <!-- Fondo oscuro del Menú -->
+    <div id="menu-backdrop" onclick="closeMenuAndApplyAntiCheat()" class="fixed inset-0 bg-black/40 z-40 hidden"></div>
+
+    <!-- CONTENEDOR PRINCIPAL DEL JUEGO -->
+    <main id="main-game-container" class="flex-1 w-full max-w-4xl mx-auto px-4 py-4 mt-2 flex flex-col items-center justify-center transition-all duration-300">
+
+        <!-- Banner de aviso interactivo para escuchar -->
+        <div id="listen-prompt-banner" class="kids-font text-amber-900 text-sm bg-amber-100 border-2 border-amber-300 px-5 py-2.5 rounded-2xl shadow-sm mb-4 animate-bounce flex items-center gap-2 hidden">
+            <span>🔊 Tap the sound button to hear and unlock the activity! 🎧</span>
+        </div>
+
+        <!-- 1. APARTADO: SPELLING -->
+        <section id="section-spelling" class="w-full flex flex-col items-center gap-6">
+            <span class="kids-font text-amber-600 text-xl tracking-wider">Spell the word</span>
+            
+            <!-- Imagen del Animal con Botón Verde de Escuchar -->
+            <div id="spelling-card" onclick="playCurrentAnimalSound()" class="w-56 h-56 bg-white border-4 border-amber-300 rounded-3xl flex items-center justify-center text-8xl shadow-lg cursor-pointer transform hover:scale-105 transition-all active:scale-95 select-none relative kids-shadow-lg">
+                <!-- Etiqueta de género específico -->
+                <span id="spelling-gender" class="absolute top-3 left-3 px-2.5 py-1 rounded-xl text-xs font-bold kids-font tracking-wide hidden"></span>
+                
+                <!-- Contenedor del Avatar Vestido -->
+                <div id="spelling-avatar-container" class="relative flex items-center justify-center w-full h-full"></div>
+                
+                <!-- Botón verde de sonido flotante para escuchar la pronunciación -->
+                <button class="absolute bottom-3 right-3 bg-emerald-500 hover:bg-emerald-600 text-white rounded-full w-10 h-10 flex items-center justify-center text-sm shadow active:scale-90">
+                    <i class="fa-solid fa-volume-high"></i>
+                </button>
+            </div>
+
+            <!-- Ranuras para colocar las Letras (Slots) -->
+            <div id="spelling-slots" class="flex flex-wrap justify-center gap-2.5 my-2">
+                <!-- Se rellena por JS -->
+            </div>
+
+            <!-- Caja con las letras desordenadas (Keyboard/Options) -->
+            <div id="spelling-letters-pool" class="flex flex-wrap justify-center gap-3 max-w-lg mt-2">
+                <!-- Se rellena por JS -->
+            </div>
+        </section>
+
+        <!-- 2. APARTADO: SPEAKING -->
+        <section id="section-speaking" class="w-full flex flex-col items-center gap-6 hidden">
+            <!-- Imagen Minimalista del Animal -->
+            <div id="speaking-card" onclick="playCurrentAnimalSound()" class="w-60 h-60 bg-white border-4 border-emerald-300 rounded-3xl flex items-center justify-center text-9xl shadow-lg cursor-pointer transform hover:scale-105 transition-all active:scale-95 select-none relative kids-shadow-lg">
+                <!-- Etiqueta de género específico -->
+                <span id="speaking-gender" class="absolute top-3 left-3 px-2.5 py-1 rounded-xl text-xs font-bold kids-font tracking-wide hidden"></span>
+                
+                <!-- Contenedor del Avatar Vestido -->
+                <div id="speaking-avatar-container" class="relative flex items-center justify-center w-full h-full"></div>
+                
+                <!-- Botón de sonido flotante para escuchar la pronunciación -->
+                <button class="absolute bottom-3 right-3 bg-emerald-500 hover:bg-emerald-600 text-white rounded-full w-12 h-12 flex items-center justify-center text-lg shadow active:scale-90">
+                    <i class="fa-solid fa-volume-high"></i>
+                </button>
+            </div>
+
+            <!-- Visualizador de Ondas Grabando -->
+            <div id="voice-waves" class="flex items-center gap-1.5 h-10 my-1 opacity-0 transition-all duration-300">
+                <span class="w-1.5 bg-red-500 rounded-full h-3 animate-bounce" style="animation-delay: 0.1s"></span>
+                <span class="w-1.5 bg-red-500 rounded-full h-8 animate-bounce" style="animation-delay: 0.3s"></span>
+                <span class="w-1.5 bg-red-500 rounded-full h-5 animate-bounce" style="animation-delay: 0.5s"></span>
+                <span class="w-1.5 bg-red-500 rounded-full h-9 animate-bounce" style="animation-delay: 0.2s"></span>
+                <span class="w-1.5 bg-red-500 rounded-full h-4 animate-bounce" style="animation-delay: 0.4s"></span>
+            </div>
+
+            <!-- Micrófono para Grabar -->
+            <div id="mic-container" class="flex flex-col items-center gap-2">
+                <button id="btn-mic" onclick="handleSpeechRecognition()" class="w-20 h-20 bg-emerald-500 hover:bg-emerald-600 text-white rounded-full shadow-lg flex items-center justify-center text-3xl transition-all active:scale-90 kids-shadow">
+                    <i class="fa-solid fa-microphone"></i>
+                </button>
+                <span id="mic-status-label" class="kids-font text-emerald-800 text-lg tracking-wide">Speak now! 🎙️</span>
+            </div>
+
+            <!-- REPLAY DE VOZ TRIUNFAL -->
+            <div id="triumphal-replay" class="hidden w-full max-w-sm bg-gradient-to-r from-amber-400 to-yellow-300 border-2 border-amber-500 rounded-2xl p-4 shadow-md flex flex-col items-center gap-3 text-center transition-all">
+                <span class="kids-font text-amber-950 text-sm">🎉 AMAZING! LISTEN TO YOURSELF:</span>
+                <div class="flex items-center justify-center">
+                    <button onclick="playRecordedAudio()" class="w-12 h-12 bg-amber-700 hover:bg-amber-800 text-white rounded-full flex items-center justify-center text-lg active:scale-95 shadow-md">
+                        <i class="fa-solid fa-play"></i>
+                    </button>
+                </div>
+                
+                <!-- BOTÓN MANUAL PARA AVANZAR AL SIGUIENTE ANIMAL -->
+                <button onclick="nextSpeakingAnimal()" class="mt-2 w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white kids-font rounded-xl text-sm shadow-md transition-all active:scale-95 flex items-center justify-center gap-1.5">
+                    Next Animal <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- 3. APARTADO: WRITING (Imagen del animal 100% visible desde el inicio) -->
+        <section id="section-writing" class="w-full flex flex-col md:flex-row items-center justify-center gap-8 hidden">
+            <!-- Izquierda: Tarjeta del Animal (Sonido activo) -->
+            <div class="flex flex-col items-center gap-4">
+                <div id="writing-card" onclick="playCurrentAnimalSound()" class="w-56 h-56 bg-white border-4 border-blue-300 rounded-3xl flex items-center justify-center text-8xl shadow-lg cursor-pointer transform hover:scale-105 transition-all active:scale-95 select-none relative kids-shadow-lg">
+                    <!-- Etiqueta de género específico -->
+                    <span id="writing-gender" class="absolute top-3 left-3 px-2.5 py-1 rounded-xl text-xs font-bold kids-font tracking-wide hidden"></span>
+                    
+                    <!-- Contenedor del Avatar Vestido -->
+                    <div id="writing-avatar-container" class="relative flex items-center justify-center w-full h-full"></div>
+
+                    <button class="absolute bottom-3 right-3 bg-blue-500 hover:bg-blue-600 text-white rounded-full w-10 h-10 flex items-center justify-center text-sm shadow active:scale-90">
+                        <i class="fa-solid fa-volume-high"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Derecha: Consola de Escritura y Teclado Táctil -->
+            <div class="flex-1 flex flex-col items-center gap-4 w-full max-w-md">
+                <span class="kids-font text-blue-700 text-sm tracking-wider uppercase">WRITE THE WORD! ✍️</span>
+                
+                <!-- Letras / Huecos que se van rellenando -->
+                <div id="writing-slots" class="flex flex-wrap justify-center gap-2 mb-2">
+                    <!-- Rellenado dinámicamente por JS -->
+                </div>
+
+                <!-- Teclado en pantalla infantil -->
+                <div id="writing-keyboard" class="grid grid-cols-7 gap-1.5 bg-amber-50 border-2 border-amber-200 rounded-2xl p-3 shadow-md w-full kids-shadow">
+                    <!-- Las letras de la A-Z se renderizan por JS, incluye un botón para borrar (backspace) -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. APARTADO: QUIZZ -->
+        <section id="section-quiz" class="w-full flex flex-col items-center gap-6 hidden">
+            <span class="kids-font text-violet-600 text-xl tracking-wider">What animal is this? 🎯</span>
+            
+            <!-- Imagen del Animal del Quiz (Sin volumen, sin hover cursor, 100% estático) -->
+            <div id="quiz-card" class="w-56 h-56 bg-white border-4 border-violet-300 rounded-3xl flex items-center justify-center text-8xl shadow-lg select-none relative kids-shadow-lg">
+                <!-- Etiqueta de género específico -->
+                <span id="quiz-gender" class="absolute top-3 left-3 px-2.5 py-1 rounded-xl text-xs font-bold kids-font tracking-wide hidden"></span>
+
+                <!-- Contenedor del Avatar Vestido -->
+                <div id="quiz-avatar-container" class="relative flex items-center justify-center w-full h-full"></div>
+            </div>
+
+            <!-- Rejilla de Opciones -->
+            <div id="quiz-options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full max-w-md mt-2">
+                <!-- Generado dinámicamente por JS -->
+            </div>
+        </section>
+
+        <!-- BOTONES DE SOPORTE GLOBALES (Ubicados de forma adaptativa abajo a la derecha de la zona de juego) -->
+        <div class="w-full max-w-xl flex justify-end gap-3 mt-8 px-2">
+            <!-- Botón Amarillo de Pistas -->
+            <button id="btn-hint" onclick="useHint()" class="px-4 py-2.5 bg-yellow-400 hover:bg-yellow-500 text-yellow-950 kids-font rounded-2xl text-xs md:text-sm shadow-md transition-all active:scale-95 flex items-center gap-2 kids-shadow">
+                <i class="fa-regular fa-lightbulb"></i> Pistas: <span id="hints-count">2</span>/2
+            </button>
+            <button onclick="markCurrentAsDifficult()" class="px-4 py-2.5 bg-orange-500 hover:bg-orange-600 text-white kids-font rounded-2xl text-xs md:text-sm shadow-md transition-all active:scale-95 flex items-center gap-2 kids-shadow">
+                <i class="fa-solid fa-folder-plus"></i> Add to Practice
+            </button>
+            <button onclick="skipCurrentAnimal()" class="px-4 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white kids-font rounded-2xl text-xs md:text-sm shadow-md transition-all active:scale-95 flex items-center gap-2 kids-shadow">
+                <i class="fa-solid fa-forward"></i> Skip
+            </button>
+        </div>
+
+    </main>
+
+    <!-- MODAL DE PRÁCTICA DE ANIMAL PANTALLA COMPLETA -->
+    <div id="practice-modal" class="fixed inset-0 bg-emerald-950/95 z-[60] hidden flex flex-col items-center justify-center p-6 text-center select-none">
+        <div class="bg-white rounded-3xl p-8 max-w-sm w-full kids-shadow-lg flex flex-col items-center gap-6 relative">
+            <!-- Botón cerrar modal -->
+            <button onclick="closePracticeModal()" class="absolute top-4 right-4 text-stone-400 hover:text-stone-600 text-2xl transition-transform active:scale-90">
+                <i class="fa-solid fa-circle-xmark"></i>
+            </button>
+            <span class="kids-font text-emerald-600 text-xl tracking-wide">🏆 Practice Mode</span>
+            
+            <!-- Contenedor del Avatar Vestido -->
+            <div class="w-40 h-40 bg-emerald-50 border-4 border-emerald-300 rounded-3xl flex items-center justify-center text-7xl kids-shadow relative">
+                <div id="practice-modal-avatar-container" class="relative flex items-center justify-center w-full h-full"></div>
+            </div>
+            
+            <!-- Nombre en inglés en letras grandes -->
+            <span id="practice-modal-name" class="kids-font text-emerald-800 text-3xl capitalize tracking-wider">Lion</span>
+            
+            <!-- Botón de escuchar -->
+            <button onclick="playPracticeModalSound()" class="px-6 py-3 bg-emerald-500 hover:bg-emerald-600 text-white kids-font rounded-2xl flex items-center gap-2 kids-shadow transition-all active:scale-95 active:translate-y-[2px]">
+                <i class="fa-solid fa-volume-high"></i> Listen Word
+            </button>
+        </div>
+    </div>
+
+    <!-- NOTIFICACIONES TEMPORALES -->
+    <div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none"></div>
+
+    <!-- SCRIPT DEL JUEGO -->
+    <script>
+        // 1. BASE DE DATOS DE 44 ANIMALES (NIVEL A1 KIDS)
+        const animalsData = [
+            { id: 1, english: "cat", emoji: "🐱", stars: 1 },
+            { id: 2, english: "dog", emoji: "🐶", stars: 1 },
+            { id: 3, english: "pig", emoji: "🐷", stars: 1 },
+            { id: 4, english: "cow", emoji: "🐮", stars: 1 },
+            { id: 5, english: "hen", emoji: "🐔", stars: 1 },
+            { id: 6, english: "fox", emoji: "🦊", stars: 2 },
+            { id: 7, english: "bee", emoji: "🐝", stars: 1 },
+            { id: 8, english: "lion", emoji: "🦁", stars: 2 },
+            { id: 9, english: "frog", emoji: "🐸", stars: 2 },
+            { id: 10, english: "duck", emoji: "🦆", stars: 2 },
+            { id: 11, english: "fish", emoji: "🐟", stars: 1 },
+            { id: 12, english: "bear", emoji: "🐻", stars: 2 },
+            { id: 13, english: "bird", emoji: "🐦", stars: 2 },
+            { id: 14, english: "crab", emoji: "🦀", stars: 2 },
+            { id: 15, english: "deer", emoji: "🦌", stars: 2 },
+            { id: 16, english: "sheep", emoji: "🐑", stars: 2 },
+            { id: 17, english: "tiger", emoji: "🐯", stars: 3 },
+            { id: 18, english: "zebra", emoji: "🦓", stars: 3 },
+            { id: 19, english: "shark", emoji: "🦈", stars: 3 },
+            { id: 20, english: "horse", emoji: "🐴", stars: 2 },
+            { id: 21, english: "monkey", emoji: "🐵", stars: 3 },
+            { id: 22, english: "rabbit", emoji: "🐰", stars: 3 },
+            { id: 23, english: "wolf", emoji: "🐺", stars: 2 },
+            { id: 24, english: "bat", emoji: "🦇", stars: 1 },
+            { id: 25, english: "owl", emoji: "🦉", stars: 2 },
+            { id: 26, english: "mouse", emoji: "🐭", stars: 2 },
+            { id: 27, english: "koala", emoji: "🐨", stars: 3 },
+            { id: 28, english: "panda", emoji: "🐼", stars: 2 },
+            { id: 29, english: "camel", emoji: "🐫", stars: 3 },
+            { id: 30, english: "whale", emoji: "🐳", stars: 3 },
+            { id: 31, english: "turtle", emoji: "🐢", stars: 3 },
+            { id: 32, english: "snail", emoji: "🐌", stars: 3 },
+            { id: 33, english: "ant", emoji: "🐜", stars: 1 },
+            { id: 34, english: "spider", emoji: "🕷️", stars: 3 },
+            { id: 35, english: "snake", emoji: "🐍", stars: 3 },
+            { id: 36, english: "hippo", emoji: "🦛", stars: 3 },
+            { id: 37, english: "rhino", emoji: "🦏", stars: 3 },
+            { id: 38, english: "goat", emoji: "🐐", stars: 2 },
+            { id: 39, english: "goose", emoji: "🦆", stars: 3 },
+            { id: 40, english: "chick", emoji: "🐤", stars: 2 },
+            { id: 41, english: "parrot", emoji: "🦜", stars: 3 },
+            { id: 42, english: "donkey", emoji: "𫘡", stars: 3 }, // Burro tradicional de Learning.land
+            { id: 43, english: "giraffe", emoji: "🦒", stars: 3 },
+            { id: 44, english: "elephant", emoji: "🐘", stars: 3 }
+        ];
+
+        // PAREJAS DE GÉNERO ADAPTATIVAS (Usando male/female y excluyendo traducciones al español en pantalla)
+        const genderPairs = {
+            cow: {
+                male: { english: "bull", emoji: "🐂" },
+                female: { english: "cow", emoji: "🐄" }
+            },
+            hen: {
+                male: { english: "rooster", emoji: "🐓" },
+                female: { english: "hen", emoji: "🐔" }
+            },
+            lion: {
+                male: { english: "lion", emoji: "🦁" },
+                female: { english: "lioness", emoji: "🦁" }
+            },
+            tiger: {
+                male: { english: "tiger", emoji: "🐯" },
+                female: { english: "tigress", emoji: "🐯" }
+            },
+            sheep: {
+                male: { english: "ram", emoji: "🐏" },
+                female: { english: "sheep", emoji: "🐑" }
+            },
+            horse: {
+                male: { english: "stallion", emoji: "🐴" },
+                female: { english: "mare", emoji: "🐴" }
+            },
+            deer: {
+                male: { english: "buck", emoji: "🦌" },
+                female: { english: "doe", emoji: "🦌" }
+            },
+            duck: {
+                male: { english: "drake", emoji: "🦆" },
+                female: { english: "duck", emoji: "🦆" }
+            }
+        };
+
+        // BASE DE DATOS DE LA TIENDA DE REGALOS (GIFT SHOP)
+        const shopItems = [
+            { id: "party_hat", category: "hat", name: "Gorro de Fiesta 🥳", emoji: "🥳", price: 5 },
+            { id: "top_hat", category: "hat", name: "Sombrero de Copa 🎩", emoji: "🎩", price: 10 },
+            { id: "cowboy_hat", category: "hat", name: "Sombrero Vaquero 🤠", emoji: "🤠", price: 15 },
+            { id: "crown", category: "hat", name: "Corona Real 👑", emoji: "👑", price: 25 },
+            { id: "grad_cap", category: "hat", name: "Birrete de Graduado 🎓", emoji: "🎓", price: 15 },
+            
+            { id: "sunglasses", category: "accessory", name: "Gafas de Sol 🕶️", emoji: "🕶️", price: 12 },
+            { id: "nerd_glasses", category: "accessory", name: "Lentes Intelectuales 👓", emoji: "👓", price: 8 },
+            { id: "pink_bow", category: "accessory", name: "Moño Rosa 🎀", emoji: "🎀", price: 8 },
+            { id: "scarf", category: "accessory", name: "Bufanda Calientita 🧣", emoji: "🧣", price: 10 },
+            { id: "backpack", category: "accessory", name: "Mochila de Explorador 🎒", emoji: "🎒", price: 15 },
+            
+            { id: "blue_shirt", category: "shirt", name: "Camiseta Azul 👕", emoji: "👕", price: 15 },
+            { id: "dress", category: "shirt", name: "Vestido Elegante 👗", emoji: "👗", price: 20 },
+            { id: "karate", category: "shirt", name: "Traje de Karate 🥋", emoji: "🥋", price: 18 },
+            { id: "coat", category: "shirt", name: "Abrigo de Invierno 🧥", emoji: "🧥", price: 22 },
+            
+            { id: "sneakers", category: "shoes", name: "Zapatillas Deportivas 👟", emoji: "👟", price: 10 },
+            { id: "boots", category: "shoes", name: "Botas de Safari 👢", emoji: "👢", price: 12 },
+            { id: "heels", category: "shoes", name: "Zapatos Elegantes 👠", emoji: "👠", price: 12 }
+        ];
+
+        // 2. CONFIGURACIÓN Y ESTADO DE LA APLICACIÓN
+        let stars = parseInt(localStorage.getItem("land_stars")) || 0;
+        let activeGameMode = "spelling"; // spelling | speaking | writing | quiz
+        
+        // Cuatro índices de progreso independientes inicializados de forma aleatoria sin repetirse en la misma sesión
+        let spellingProgressIndex = -1;
+        let speakingProgressIndex = -1;
+        let writingProgressIndex = -1;
+        let quizProgressIndex = -1;
+
+        // Listas de animales completados (por modo)
+        let completedSpelling = JSON.parse(localStorage.getItem("land_comp_spell")) || [];
+        let completedSpeaking = JSON.parse(localStorage.getItem("land_comp_speak")) || [];
+        let completedWriting = JSON.parse(localStorage.getItem("land_comp_write")) || [];
+        let completedQuiz = JSON.parse(localStorage.getItem("land_comp_quiz")) || [];
+        
+        let difficultWords = JSON.parse(localStorage.getItem("land_difficult")) || [];
+
+        // Estado del puzzle de deletreo (Spelling)
+        let spellingWordState = [];
+        let spellingSelectedLetters = [];
+
+        // Estado de escritura (Writing)
+        let writingTypedLetters = [];
+
+        // Registro de género para cada sesión de ejercicio activa (male / female)
+        let spellingGenderState = "female";
+        let speakingGenderState = "female";
+        let writingGenderState = "female";
+        let quizGenderState = "female";
+
+        // Contador de Pistas
+        let hintsLeft = 2;
+
+        // Estado de desbloqueo obligatorio por audición
+        let hasListened = false;
+
+        // Bandera inteligente para evitar aleatorizar el animal actual si el usuario eligió intencionalmente practicar o usar el álbum
+        let didSelectPracticeOrAlbum = false;
+
+        // Vista de dispositivo actual
+        let currentDeviceView = localStorage.getItem("land_device_view") || "computer";
+
+        // Inventario de Tienda guardado en LocalStorage
+        let ownedItems = JSON.parse(localStorage.getItem("land_owned_items")) || [];
+        let equippedItems = JSON.parse(localStorage.getItem("land_equipped_items")) || { hat: null, accessory: null, shirt: null, shoes: null };
+
+        // Guardado de índices antes de abrir el menú deslizable (backpack) para detectar intentos de espionaje/trampa
+        let spellingIndexBeforeMenu = -1;
+        let speakingIndexBeforeMenu = -1;
+        let writingIndexBeforeMenu = -1;
+        let quizIndexBeforeMenu = -1;
+
+        // Variable para controlar qué animal se practica en el modal
+        let activePracticeAnimalIndex = -1;
+
+        // Grabación de Voz Triunfal (Speaking Playback)
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let recordedAudioUrl = null;
+
+        // Reconocimiento de Voz
+        let recognition = null;
+        let isRecording = false;
+
+        // 3. INICIALIZACIÓN
+        window.onload = function() {
+            // Inicializar Web Speech API
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (SpeechRecognition) {
+                recognition = new SpeechRecognition();
+                recognition.continuous = false;
+                recognition.lang = 'en-US';
+                recognition.interimResults = false;
+                recognition.maxAlternatives = 1;
+
+                recognition.onresult = function(event) {
+                    const speechResult = event.results[0][0].transcript.toLowerCase().trim();
+                    evaluateSpeechInput(speechResult);
+                };
+
+                recognition.onerror = function(event) {
+                    console.log('Speech recognition error: ' + event.error);
+                    showToast("Oops! Let's try speaking again 🎙️", "warning");
+                    stopMicRecordingEffects();
+                };
+
+                recognition.onend = function() {
+                    stopMicRecordingEffects();
+                };
+            }
+
+            // Cargar de LocalStorage o inicializar dinámicamente con garantía de NO DUPLICACIÓN
+            let savedSpell = localStorage.getItem("land_spelling_idx");
+            let savedSpeak = localStorage.getItem("land_speaking_idx");
+            let savedWrite = localStorage.getItem("land_writing_idx");
+            let savedQuiz = localStorage.getItem("land_quiz_idx");
+
+            let usedIndices = new Set();
+
+            if (savedSpell !== null) {
+                spellingProgressIndex = parseInt(savedSpell) % animalsData.length;
+                usedIndices.add(spellingProgressIndex);
+            }
+            if (savedSpeak !== null) {
+                speakingProgressIndex = parseInt(savedSpeak) % animalsData.length;
+                usedIndices.add(speakingProgressIndex);
+            }
+            if (savedWrite !== null) {
+                writingProgressIndex = parseInt(savedWrite) % animalsData.length;
+                usedIndices.add(writingProgressIndex);
+            }
+            if (savedQuiz !== null) {
+                quizProgressIndex = parseInt(savedQuiz) % animalsData.length;
+                usedIndices.add(quizProgressIndex);
+            }
+
+            // Asignar aleatoriamente sin duplicar para los índices que falten
+            if (spellingProgressIndex === -1) {
+                spellingProgressIndex = getUniqueRandomIndex(usedIndices);
+                usedIndices.add(spellingProgressIndex);
+            }
+            if (speakingProgressIndex === -1) {
+                speakingProgressIndex = getUniqueRandomIndex(usedIndices);
+                usedIndices.add(speakingProgressIndex);
+            }
+            if (writingProgressIndex === -1) {
+                writingProgressIndex = getUniqueRandomIndex(usedIndices);
+                usedIndices.add(writingProgressIndex);
+            }
+            if (quizProgressIndex === -1) {
+                quizProgressIndex = getUniqueRandomIndex(usedIndices);
+                usedIndices.add(quizProgressIndex);
+            }
+
+            updateStarUI();
+            buildCollectionAlbum();
+            updateProgressDrawer();
+            renderPracticeRoom();
+            renderShop();
+
+            // Cargar vista de dispositivo inicial
+            setDeviceView(currentDeviceView);
+
+            // Cargar el modo guardado
+            setGameMode(activeGameMode);
+        };
+
+        // FUNCIÓN AUXILIAR: Obtener un índice aleatorio que no esté en uso por otros modos
+        function getUniqueRandomIndex(usedSet) {
+            let available = [];
+            for (let i = 0; i < animalsData.length; i++) {
+                if (!usedSet.has(i)) {
+                    available.push(i);
+                }
+            }
+            if (available.length === 0) {
+                return Math.floor(Math.random() * animalsData.length);
+            }
+            return available[Math.floor(Math.random() * available.length)];
+        }
+
+        // FUNCIÓN AUXILIAR: Obtener el siguiente índice para un modo evitando que coincida con los otros 3 activos
+        function getNextRandomIndexForMode(modeName) {
+            let used = new Set();
+            if (modeName !== "spelling") used.add(spellingProgressIndex);
+            if (modeName !== "speaking") used.add(speakingProgressIndex);
+            if (modeName !== "writing") used.add(writingProgressIndex);
+            if (modeName !== "quiz") used.add(quizProgressIndex);
+
+            // También evitar que sea el mismo índice que ya tenía este modo
+            let currentVal = -1;
+            if (modeName === "spelling") currentVal = spellingProgressIndex;
+            else if (modeName === "speaking") currentVal = speakingProgressIndex;
+            else if (modeName === "writing") currentVal = writingProgressIndex;
+            else if (modeName === "quiz") currentVal = quizProgressIndex;
+
+            if (currentVal !== -1) {
+                used.add(currentVal);
+            }
+
+            return getUniqueRandomIndex(used);
+        }
+
+        // FUNCIÓN AUXILIAR: Convertir el animal base en su variante de género si aplica (Excluye traducciones al español)
+        function getGenderedAnimal(animal, gender) {
+            const key = animal.english.toLowerCase();
+            const pair = genderPairs[key];
+            if (pair) {
+                const data = pair[gender];
+                return {
+                    ...animal,
+                    english: data.english,
+                    emoji: data.emoji,
+                    hasGender: true,
+                    genderLabel: gender === "male" ? "Male ♂️" : "Female ♀️"
+                };
+            }
+            return {
+                ...animal,
+                hasGender: false
+            };
+        }
+
+        // FUNCIÓN AUXILIAR: Renderizar el distintivo de género en la tarjeta (Male/Female únicamente)
+        function renderGenderBadge(elementId, genderedAnimal, currentGender) {
+            const badge = document.getElementById(elementId);
+            if (!badge) return;
+            
+            if (genderedAnimal.hasGender) {
+                badge.classList.remove("hidden");
+                badge.textContent = genderedAnimal.genderLabel;
+                if (currentGender === "male") {
+                    badge.className = "absolute top-3 left-3 px-2.5 py-1 rounded-xl text-xs font-bold kids-font tracking-wide bg-blue-100 text-blue-700 border border-blue-200 shadow-sm";
+                } else {
+                    badge.className = "absolute top-3 left-3 px-2.5 py-1 rounded-xl text-xs font-bold kids-font tracking-wide bg-rose-100 text-rose-700 border border-rose-200 shadow-sm";
+                }
+            } else {
+                badge.classList.add("hidden");
+            }
+        }
+
+        // CONTROL DEL SIMULADOR DE DISPOSITIVO (Computer / Tablet / Cellphone)
+        function setDeviceView(view) {
+            currentDeviceView = view;
+            localStorage.setItem("land_device_view", view);
+            const container = document.getElementById("main-game-container");
+            if (!container) return;
+
+            // Restablecer estilos de simulación
+            container.classList.remove("max-w-4xl", "max-w-2xl", "max-w-sm", "border-4", "border-emerald-300", "rounded-[2.5rem]", "p-6", "bg-white", "shadow-xl");
+
+            const devices = ["computer", "tablet", "cellphone"];
+            devices.forEach(d => {
+                const btn = document.getElementById(`btn-device-${d}`);
+                if (btn) btn.className = "w-9 h-9 rounded-xl flex items-center justify-center transition-all text-emerald-800 hover:bg-emerald-200";
+            });
+
+            const activeBtn = document.getElementById(`btn-device-${view}`);
+            if (activeBtn) activeBtn.className = "w-9 h-9 rounded-xl flex items-center justify-center transition-all bg-emerald-500 text-white shadow-sm";
+
+            if (view === "computer") {
+                container.classList.add("max-w-4xl", "w-full");
+            } else if (view === "tablet") {
+                container.classList.add("max-w-2xl", "w-full", "border-4", "border-emerald-300", "rounded-[2.5rem]", "p-6", "bg-white", "shadow-xl");
+            } else if (view === "cellphone") {
+                container.classList.add("max-w-sm", "w-full", "border-4", "border-emerald-300", "rounded-[2.5rem]", "p-6", "bg-white", "shadow-xl");
+            }
+            refreshActiveAvatar();
+        }
+
+        // CONTROL DE PISTAS (SISTEMA DE HINTS)
+        function resetHints() {
+            hintsLeft = 2;
+            updateHintUI();
+        }
+
+        function consumeHint() {
+            hintsLeft--;
+            updateHintUI();
+            playTone(587.33, 0.12); // Melodía suave de pista consumida (Re5)
+        }
+
+        // Actualizar visualización del contador de pistas
+        function updateHintUI() {
+            const btn = document.getElementById("btn-hint");
+            const countSpan = document.getElementById("hints-count");
+            if (countSpan) countSpan.textContent = hintsLeft;
+            if (btn) {
+                if (hintsLeft <= 0 || !hasListened) {
+                    btn.classList.add("opacity-50", "pointer-events-none");
+                } else {
+                    btn.classList.remove("opacity-50", "pointer-events-none");
+                }
+            }
+        }
+
+        // FUNCIÓN DE GESTIÓN DE BLOQUEO POR AUDICIÓN
+        function updateLockStateVisuals() {
+            const spellingPool = document.getElementById("spelling-letters-pool");
+            const micContainer = document.getElementById("mic-container");
+            const writingKeyboard = document.getElementById("writing-keyboard");
+            const hintBtn = document.getElementById("btn-hint");
+            const banner = document.getElementById("listen-prompt-banner");
+
+            // El Quiz está siempre exento y desbloqueado automáticamente
+            if (activeGameMode === "quiz") {
+                hasListened = true;
+            }
+
+            if (hasListened) {
+                if (spellingPool) spellingPool.classList.remove("opacity-40", "pointer-events-none", "blur-[1.5px]");
+                if (micContainer) micContainer.classList.remove("opacity-40", "pointer-events-none", "blur-[1.5px]");
+                if (writingKeyboard) writingKeyboard.classList.remove("opacity-40", "pointer-events-none", "blur-[1.5px]");
+                if (hintBtn) hintBtn.classList.remove("opacity-50", "pointer-events-none");
+                if (banner) banner.classList.add("hidden");
+            } else {
+                if (spellingPool) spellingPool.classList.add("opacity-40", "pointer-events-none", "blur-[1.5px]");
+                if (micContainer) micContainer.classList.add("opacity-40", "pointer-events-none", "blur-[1.5px]");
+                if (writingKeyboard) writingKeyboard.classList.add("opacity-40", "pointer-events-none", "blur-[1.5px]");
+                if (hintBtn) hintBtn.classList.add("opacity-50", "pointer-events-none");
+                if (banner) banner.classList.remove("hidden");
+            }
+            updateHintUI();
+        }
+
+        function useHint() {
+            if (hintsLeft <= 0 || !hasListened) {
+                showToast("¡Escucha primero y usa una pista! 💡", "warning");
+                return;
+            }
+
+            const animal = getActiveAnimal();
+            const targetWord = animal.english.toUpperCase();
+
+            if (activeGameMode === "spelling") {
+                // Encontrar primera ranura de deletreo vacía
+                const freeIndex = spellingWordState.indexOf(null);
+                if (freeIndex !== -1) {
+                    const correctLetter = targetWord[freeIndex];
+                    // Buscar el botón correspondiente en la piscina de letras que esté disponible
+                    const pool = document.getElementById("spelling-letters-pool");
+                    const buttons = Array.from(pool.children);
+                    const availableBtn = buttons.find(btn => btn.textContent === correctLetter && !btn.classList.contains("opacity-20"));
+                    if (availableBtn) {
+                        addLetterToSlot(correctLetter, availableBtn);
+                        consumeHint();
+                    } else {
+                        showToast("¡No encontré más letras libres! 🤔", "info");
+                    }
+                } else {
+                    showToast("¡Todas las casillas ya están llenas! 🌟", "info");
+                }
+            } else if (activeGameMode === "speaking") {
+                // En Speaking, la pista le enseña visualmente la palabra y la pronuncia súper claro
+                showToast(`Say: "${animal.english.toUpperCase()}"! 🎙️`, "success");
+                speakEnglishWord(animal.english);
+                consumeHint();
+            } else if (activeGameMode === "writing") {
+                // Encontrar primera casilla de escritura vacía
+                const freeIndex = writingTypedLetters.indexOf("");
+                if (freeIndex !== -1) {
+                    writingTypedLetters[freeIndex] = targetWord[freeIndex];
+                    renderWritingSlots();
+                    consumeHint();
+                    checkWritingVictory();
+                } else {
+                    showToast("¡Todas las casillas ya están llenas! 🌟", "info");
+                }
+            } else if (activeGameMode === "quiz") {
+                // Eliminar un distractor/opción incorrecta al azar
+                const container = document.getElementById("quiz-options-container");
+                const buttons = Array.from(container.children);
+                // Filtrar botones que no tengan la respuesta correcta y no estén ya deshabilitados
+                const activeIncorrectButtons = buttons.filter(btn => {
+                    const text = btn.textContent.toLowerCase();
+                    const targetText = animal.english.toLowerCase();
+                    return text !== targetText && !btn.classList.contains("opacity-30");
+                });
+
+                if (activeIncorrectButtons.length > 0) {
+                    const randomBtn = activeIncorrectButtons[Math.floor(Math.random() * activeIncorrectButtons.length)];
+                    randomBtn.classList.add("opacity-30", "pointer-events-none");
+                    consumeHint();
+                } else {
+                    showToast("¡Solo queda la respuesta correcta! 🌟", "info");
+                }
+            }
+        }
+
+        // SISTEMA DE DIBUJADO DE AVATAR CON ACCESORIOS (Paper Doll Engine)
+        function drawAnimalWithClothes(containerId, animalEmoji, sizeClass = "text-8xl") {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            // Limpiar contenido previo
+            container.innerHTML = "";
+
+            // Envoltura contenedora relativa para posicionar la ropa con precisión
+            const wrapper = document.createElement("div");
+            wrapper.className = "relative flex items-center justify-center w-full h-full";
+
+            // 1. Capa de Sombrero (Hats)
+            if (equippedItems.hat) {
+                const hatObj = shopItems.find(i => i.id === equippedItems.hat);
+                if (hatObj) {
+                    const hatSpan = document.createElement("span");
+                    const scaleClass = sizeClass.includes("text-9xl") ? "text-6xl -top-10" : sizeClass.includes("text-7xl") ? "text-4xl -top-6" : "text-5xl -top-8";
+                    hatSpan.className = `absolute z-30 select-none pointer-events-none transform rotate-[-4deg] ${scaleClass}`;
+                    hatSpan.textContent = hatObj.emoji;
+                    wrapper.appendChild(hatSpan);
+                }
+            }
+
+            // 2. Capa de Accesorio de Cara/Lentes (Accessories)
+            if (equippedItems.accessory) {
+                const accObj = shopItems.find(i => i.id === equippedItems.accessory);
+                if (accObj) {
+                    const accSpan = document.createElement("span");
+                    const scaleClass = sizeClass.includes("text-9xl") ? "text-5xl top-10" : sizeClass.includes("text-7xl") ? "text-3xl top-6" : "text-4xl top-8";
+                    accSpan.className = `absolute z-30 select-none pointer-events-none ${scaleClass}`;
+                    accSpan.textContent = accObj.emoji;
+                    wrapper.appendChild(accSpan);
+                }
+            }
+
+            // 3. Animal Principal (Capa Base)
+            const animalSpan = document.createElement("span");
+            animalSpan.className = `z-10 relative select-none ${sizeClass}`;
+            animalSpan.textContent = animalEmoji;
+            wrapper.appendChild(animalSpan);
+
+            // 4. Capa de Camisa/Ropa (Shirts)
+            if (equippedItems.shirt) {
+                const shirtObj = shopItems.find(i => i.id === equippedItems.shirt);
+                if (shirtObj) {
+                    const shirtSpan = document.createElement("span");
+                    const scaleClass = sizeClass.includes("text-9xl") ? "text-6xl bottom-1" : sizeClass.includes("text-7xl") ? "text-4xl bottom-0" : "text-5xl bottom-1";
+                    shirtSpan.className = `absolute z-20 select-none pointer-events-none opacity-90 ${scaleClass}`;
+                    shirtSpan.textContent = shirtObj.emoji;
+                    wrapper.appendChild(shirtSpan);
+                }
+            }
+
+            // 5. Capa de Zapatos (Shoes)
+            if (equippedItems.shoes) {
+                const shoesObj = shopItems.find(i => i.id === equippedItems.shoes);
+                if (shoesObj) {
+                    const shoesSpan = document.createElement("span");
+                    const scaleClass = sizeClass.includes("text-9xl") ? "text-4xl -bottom-3" : sizeClass.includes("text-7xl") ? "text-2xl -bottom-1" : "text-3xl -bottom-2";
+                    shoesSpan.className = `absolute z-30 select-none pointer-events-none ${scaleClass}`;
+                    shoesSpan.textContent = shoesObj.emoji;
+                    wrapper.appendChild(shoesSpan);
+                }
+            }
+
+            container.appendChild(wrapper);
+        }
+
+        // Refrescar el avatar del animal activo actual de forma inmediata
+        function refreshActiveAvatar() {
+            const animal = getActiveAnimal();
+            if (activeGameMode === "spelling") {
+                drawAnimalWithClothes("spelling-avatar-container", animal.emoji, "text-8xl");
+            } else if (activeGameMode === "speaking") {
+                drawAnimalWithClothes("speaking-avatar-container", animal.emoji, "text-9xl");
+            } else if (activeGameMode === "writing") {
+                drawAnimalWithClothes("writing-avatar-container", animal.emoji, "text-8xl");
+            } else if (activeGameMode === "quiz") {
+                drawAnimalWithClothes("quiz-avatar-container", animal.emoji, "text-8xl");
+            }
+        }
+
+        // GESTIÓN DE LA TIENDA DE REGALOS (GIFT SHOP)
+        function renderShop() {
+            const container = document.getElementById("shop-items-list");
+            if (!container) return;
+
+            container.innerHTML = "";
+
+            shopItems.forEach(item => {
+                const isOwned = ownedItems.includes(item.id);
+                const isEquipped = equippedItems[item.category] === item.id;
+
+                const card = document.createElement("div");
+                card.className = "flex items-center justify-between p-2.5 bg-violet-50/50 border border-violet-100 rounded-xl shadow-sm text-sm";
+
+                let actionButtonHtml = "";
+                if (isOwned) {
+                    if (isEquipped) {
+                        actionButtonHtml = `
+                            <button onclick="unequipItem('${item.category}')" class="bg-rose-500 hover:bg-rose-600 text-white font-bold py-1 px-2.5 rounded-lg text-xs transition-all active:scale-95 kids-shadow">
+                                Quitar ❌
+                            </button>
+                        `;
+                    } else {
+                        actionButtonHtml = `
+                            <button onclick="equipItem('${item.category}', '${item.id}')" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-1 px-2.5 rounded-lg text-xs transition-all active:scale-95 kids-shadow">
+                                Vestir 👑
+                            </button>
+                        `;
+                    }
+                } else {
+                    const canAfford = stars >= item.price;
+                    actionButtonHtml = `
+                        <button onclick="buyItem('${item.id}', ${item.price})" 
+                                class="kids-font py-1 px-2.5 rounded-lg text-xs transition-all ${canAfford ? 'bg-amber-400 hover:bg-amber-500 text-amber-950 active:scale-95 kids-shadow' : 'bg-gray-200 text-gray-400 pointer-events-none'}"
+                                ${canAfford ? '' : 'disabled'}>
+                            Comprar ⭐${item.price}
+                        </button>
+                    `;
+                }
+
+                card.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <span class="text-3xl select-none">${item.emoji}</span>
+                        <div class="flex flex-col text-left">
+                            <span class="font-bold text-violet-950 text-xs">${item.name}</span>
+                            <span class="text-[9px] text-violet-700 capitalize font-extrabold tracking-wider">${item.category}</span>
+                        </div>
+                    </div>
+                    <div>
+                        ${actionButtonHtml}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function buyItem(itemId, price) {
+            if (stars >= price) {
+                stars -= price;
+                ownedItems.push(itemId);
+                localStorage.setItem("land_stars", stars);
+                localStorage.setItem("land_owned_items", JSON.stringify(ownedItems));
+                
+                playTone(783.99, 0.2); // Sonido alegre de compra (Sol5)
+                updateStarUI();
+                renderShop();
+                refreshActiveAvatar();
+                showToast("¡Artículo comprado con éxito! 🛍️✨", "success");
+            } else {
+                showToast("¡No tienes suficientes estrellas! ⭐", "warning");
+            }
+        }
+
+        function equipItem(category, itemId) {
+            equippedItems[category] = itemId;
+            localStorage.setItem("land_equipped_items", JSON.stringify(equippedItems));
+            
+            playTone(659.25, 0.15); // E5
+            renderShop();
+            refreshActiveAvatar();
+            showToast("¡Artículo equipado! 👒👗", "success");
+        }
+
+        function unequipItem(category) {
+            equippedItems[category] = null;
+            localStorage.setItem("land_equipped_items", JSON.stringify(equippedItems));
+            
+            playTone(392.00, 0.15); // G4
+            renderShop();
+            refreshActiveAvatar();
+            showToast("Artículo removido.", "info");
+        }
+
+        // 4. CONTROL DE MODOS DE JUEGO (SPELLING | SPEAKING | WRITING | QUIZZ)
+        function setGameMode(mode) {
+            activeGameMode = mode;
+            
+            // Ocultar todas las secciones
+            document.getElementById("section-spelling").classList.add("hidden");
+            document.getElementById("section-speaking").classList.add("hidden");
+            document.getElementById("section-writing").classList.add("hidden");
+            document.getElementById("section-quiz").classList.add("hidden");
+
+            // Quitar estilos activos de pestañas (con estructura horizontal)
+            const tabs = ["spelling", "speaking", "writing", "quiz"];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                btn.className = "kids-font flex-1 py-2 px-3 rounded-xl shadow-sm text-sm border-2 transition-all active:scale-95 bg-white text-gray-600 border-gray-200 kids-shadow";
+            });
+
+            // Activar botón de pestaña respectiva respetando el flex horizontal
+            const activeBtn = document.getElementById(`tab-${mode}`);
+            if (mode === "spelling") {
+                activeBtn.className = "kids-font flex-1 py-2 px-3 rounded-xl shadow-sm text-sm border-2 transition-all active:scale-95 bg-amber-400 text-amber-950 border-amber-500 kids-shadow";
+                document.getElementById("section-spelling").classList.remove("hidden");
+                loadSpellingAnimal();
+            } else if (mode === "speaking") {
+                activeBtn.className = "kids-font flex-1 py-2 px-3 rounded-xl shadow-sm text-sm border-2 transition-all active:scale-95 bg-emerald-400 text-emerald-950 border-emerald-500 kids-shadow";
+                document.getElementById("section-speaking").classList.remove("hidden");
+                loadSpeakingAnimal();
+            } else if (mode === "writing") {
+                activeBtn.className = "kids-font flex-1 py-2 px-3 rounded-xl shadow-sm text-sm border-2 transition-all active:scale-95 bg-blue-400 text-blue-950 border-blue-500 kids-shadow";
+                document.getElementById("section-writing").classList.remove("hidden");
+                loadWritingAnimal();
+            } else if (mode === "quiz") {
+                activeBtn.className = "kids-font flex-1 py-2 px-3 rounded-xl shadow-sm text-sm border-2 transition-all active:scale-95 bg-violet-400 text-violet-950 border-violet-500 kids-shadow";
+                document.getElementById("section-quiz").classList.remove("hidden");
+                loadQuizAnimal();
+            }
+        }
+
+        // Obtener el animal según el modo de juego actual (con el género aplicado)
+        function getActiveAnimal() {
+            if (activeGameMode === "spelling") {
+                return getGenderedAnimal(animalsData[spellingProgressIndex], spellingGenderState);
+            }
+            if (activeGameMode === "speaking") {
+                return getGenderedAnimal(animalsData[speakingProgressIndex], speakingGenderState);
+            }
+            if (activeGameMode === "writing") {
+                return getGenderedAnimal(animalsData[writingProgressIndex], writingGenderState);
+            }
+            return getGenderedAnimal(animalsData[quizProgressIndex], quizGenderState);
+        }
+
+        // 5. SECCIÓN DE DELETREO (SPELLING)
+        function loadSpellingAnimal() {
+            hasListened = false;
+            updateLockStateVisuals();
+            resetHints();
+            const baseAnimal = animalsData[spellingProgressIndex];
+            spellingGenderState = Math.random() < 0.5 ? "male" : "female";
+            const animal = getGenderedAnimal(baseAnimal, spellingGenderState);
+
+            renderGenderBadge("spelling-gender", animal, spellingGenderState);
+            refreshActiveAvatar();
+            
+            // Preparar letras del animal resuelto
+            const word = animal.english.toUpperCase();
+            spellingWordState = Array(word.length).fill(null);
+            spellingSelectedLetters = [];
+
+            // Desordenar únicamente las letras del animal (sin añadir complementos/rellenos)
+            let letterPool = word.split('');
+            letterPool.sort(() => Math.random() - 0.5);
+
+            renderSpellingSlots();
+            renderSpellingPool(letterPool);
+        }
+
+        function renderSpellingSlots() {
+            const container = document.getElementById("spelling-slots");
+            container.innerHTML = "";
+            spellingWordState.forEach((char, index) => {
+                const slot = document.createElement("div");
+                slot.className = "w-12 h-12 md:w-14 md:h-14 bg-amber-50 border-2 border-dashed border-amber-300 rounded-xl flex items-center justify-center text-xl md:text-2xl font-bold text-amber-800 transition-all cursor-pointer";
+                if (char) {
+                    slot.textContent = char;
+                    slot.className = "w-12 h-12 md:w-14 md:h-14 bg-amber-200 border-2 border-solid border-amber-400 rounded-xl flex items-center justify-center text-xl md:text-2xl font-bold text-amber-900 shadow-sm transform scale-105 active:scale-95";
+                    slot.onclick = () => removeLetterFromSlot(index);
+                } else {
+                    slot.textContent = "";
+                }
+                container.appendChild(slot);
+            });
+        }
+
+        function renderSpellingPool(pool) {
+            const container = document.getElementById("spelling-letters-pool");
+            container.innerHTML = "";
+            pool.forEach((letter, index) => {
+                const btn = document.createElement("button");
+                btn.className = "w-11 h-11 md:w-12 md:h-12 bg-white border-2 border-amber-200 hover:border-amber-400 rounded-xl text-lg font-bold text-amber-800 shadow-sm flex items-center justify-center transition-all active:scale-90 hover:scale-105 select-none kids-shadow";
+                btn.textContent = letter;
+                btn.onclick = () => addLetterToSlot(letter, btn);
+                container.appendChild(btn);
+            });
+        }
+
+        function addLetterToSlot(letter, btnElement) {
+            const freeIndex = spellingWordState.indexOf(null);
+            if (freeIndex !== -1) {
+                spellingWordState[freeIndex] = letter;
+                spellingSelectedLetters.push({ letter, btn: btnElement });
+                btnElement.classList.add("opacity-20", "pointer-events-none");
+                playTone(440 + freeIndex * 100, 0.1);
+                renderSpellingSlots();
+                checkSpellingVictory();
+            }
+        }
+
+        function removeLetterFromSlot(index) {
+            const letterToRemove = spellingWordState[index];
+            if (letterToRemove) {
+                const selected = spellingSelectedLetters.find(s => s.letter === letterToRemove && s.btn.classList.contains("opacity-20"));
+                if (selected) {
+                    selected.btn.classList.remove("opacity-20", "pointer-events-none");
+                    spellingSelectedLetters = spellingSelectedLetters.filter(s => s !== selected);
+                }
+                spellingWordState[index] = null;
+                playTone(300, 0.1);
+                renderSpellingSlots();
+            }
+        }
+
+        function checkSpellingVictory() {
+            const animal = getActiveAnimal();
+            const currentWordAttempt = spellingWordState.join("");
+            if (currentWordAttempt === animal.english.toUpperCase()) {
+                triggerVictoryEffects("spelling", animal);
+            }
+        }
+
+        // 6. SECCIÓN DE PRONUNCIACIÓN (SPEAKING)
+        function loadSpeakingAnimal() {
+            hasListened = false;
+            updateLockStateVisuals();
+            resetHints();
+            const baseAnimal = animalsData[speakingProgressIndex];
+            speakingGenderState = Math.random() < 0.5 ? "male" : "female";
+            const animal = getGenderedAnimal(baseAnimal, speakingGenderState);
+
+            renderGenderBadge("speaking-gender", animal, speakingGenderState);
+            refreshActiveAvatar();
+            
+            document.getElementById("mic-container").classList.remove("hidden");
+            document.getElementById("triumphal-replay").classList.add("hidden");
+            recordedAudioUrl = null;
+            recordedAudioBlob = null;
+            audioChunks = [];
+        }
+
+        async function handleSpeechRecognition() {
+            if (!recognition) {
+                simulateSpeechSuccess();
+                return;
+            }
+
+            if (isRecording) {
+                recognition.stop();
+                stopMicRecordingEffects();
+                stopVoiceRecorder();
+            } else {
+                try {
+                    document.getElementById("triumphal-replay").classList.add("hidden");
+                    audioChunks = [];
+                    recordedAudioUrl = null;
+
+                    recognition.start();
+
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    mediaRecorder = new MediaRecorder(stream);
+                    mediaRecorder.ondataavailable = function(e) {
+                        if (e.data.size > 0) audioChunks.push(e.data);
+                    };
+                    mediaRecorder.onstop = function() {
+                        recordedAudioBlob = new Blob(audioChunks, { type: 'audio/wav' });
+                        recordedAudioUrl = URL.createObjectURL(recordedAudioBlob);
+                    };
+
+                    mediaRecorder.start();
+                    startMicRecordingEffects();
+                } catch (err) {
+                    console.warn("Speech/Microphone permissions error:", err);
+                    showToast("Allow microphone access to play 🎙️", "warning");
+                    simulateSpeechSuccess();
+                }
+            }
+        }
+
+        function startMicRecordingEffects() {
+            isRecording = true;
+            const btn = document.getElementById("btn-mic");
+            btn.className = "w-20 h-20 bg-red-500 hover:bg-red-600 text-white rounded-full shadow-lg flex items-center justify-center text-3xl transition-all active:scale-90 record-pulse kids-shadow";
+            document.getElementById("mic-status-label").textContent = "Listening... 🤫";
+            document.getElementById("voice-waves").style.opacity = "1";
+        }
+
+        function stopMicRecordingEffects() {
+            isRecording = false;
+            const btn = document.getElementById("btn-mic");
+            btn.className = "w-20 h-20 bg-emerald-500 hover:bg-emerald-600 text-white rounded-full shadow-lg flex items-center justify-center text-3xl transition-all active:scale-90 kids-shadow";
+            document.getElementById("mic-status-label").textContent = "Speak now! 🎙️";
+            document.getElementById("voice-waves").style.opacity = "0";
+        }
+
+        // Reproduce el audio grabado de forma limpia y al natural sin filtros
+        function playRecordedAudio() {
+            if (!recordedAudioUrl) return;
+            const audio = new Audio(recordedAudioUrl);
+            audio.play();
+        }
+
+        function stopVoiceRecorder() {
+            if (mediaRecorder && mediaRecorder.state !== "inactive") {
+                mediaRecorder.stop();
+                mediaRecorder.stream.getTracks().forEach(track => track.stop());
+            }
+        }
+
+        function evaluateSpeechInput(speechResult) {
+            const animal = getActiveAnimal();
+            const targetWord = animal.english.toLowerCase();
+
+            stopVoiceRecorder();
+
+            if (isPronunciationClose(speechResult, targetWord)) {
+                setTimeout(() => {
+                    document.getElementById("mic-container").classList.add("hidden");
+                    document.getElementById("triumphal-replay").classList.remove("hidden");
+                    triggerVictoryEffects("speaking", animal);
+                }, 400);
+            } else {
+                showToast(`You said "${speechResult}"? Let's try again! 🤗`, "info");
+            }
+        }
+
+        function simulateSpeechSuccess() {
+            startMicRecordingEffects();
+            setTimeout(() => {
+                stopMicRecordingEffects();
+                const animal = getActiveAnimal();
+                showToast("Perfect match! (Voice simulation) 🌟", "success");
+                document.getElementById("mic-container").classList.add("hidden");
+                document.getElementById("triumphal-replay").classList.remove("hidden");
+                triggerVictoryEffects("speaking", animal);
+            }, 1800);
+        }
+
+        function nextSpeakingAnimal() {
+            speakingProgressIndex = getNextRandomIndexForMode("speaking");
+            localStorage.setItem("land_speaking_idx", speakingProgressIndex);
+            loadSpeakingAnimal();
+            buildCollectionAlbum();
+            updateProgressDrawer();
+        }
+
+        // 7. SECCIÓN DE ESCRITURA (WRITING)
+        function loadWritingAnimal() {
+            hasListened = false;
+            updateLockStateVisuals();
+            resetHints();
+            const baseAnimal = animalsData[writingProgressIndex];
+            writingGenderState = Math.random() < 0.5 ? "male" : "female";
+            const animal = getGenderedAnimal(baseAnimal, writingGenderState);
+
+            renderGenderBadge("writing-gender", animal, writingGenderState);
+            refreshActiveAvatar();
+
+            const word = animal.english.toUpperCase();
+            writingTypedLetters = Array(word.length).fill("");
+
+            renderWritingSlots();
+            renderWritingKeyboard();
+        }
+
+        function renderWritingSlots() {
+            const container = document.getElementById("writing-slots");
+            container.innerHTML = "";
+
+            writingTypedLetters.forEach((char, index) => {
+                const slot = document.createElement("div");
+                if (char) {
+                    slot.className = "w-11 h-11 md:w-12 md:h-12 bg-blue-100 border-2 border-solid border-blue-400 rounded-xl flex items-center justify-center text-xl font-bold text-blue-950 shadow-sm transition-all";
+                    slot.textContent = char;
+                } else {
+                    slot.className = "w-11 h-11 md:w-12 md:h-12 bg-white border-2 border-dashed border-blue-200 rounded-xl flex items-center justify-center text-xl font-bold text-blue-300";
+                    slot.textContent = "_";
+                }
+                container.appendChild(slot);
+            });
+        }
+
+        function renderWritingKeyboard() {
+            const container = document.getElementById("writing-keyboard");
+            container.innerHTML = "";
+
+            const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+            
+            alphabet.split("").forEach(letter => {
+                const key = document.createElement("button");
+                key.className = "bg-white hover:bg-blue-50 border border-blue-200 text-blue-800 font-bold rounded-lg py-2.5 text-center transition-all active:scale-90 shadow-sm text-sm hover:scale-105 kids-shadow";
+                key.textContent = letter;
+                key.onclick = () => handleKeyboardInput(letter);
+                container.appendChild(key);
+            });
+
+            const backspace = document.createElement("button");
+            backspace.className = "col-span-2 bg-rose-100 hover:bg-rose-200 border border-rose-300 text-rose-700 font-bold rounded-lg py-2.5 text-center transition-all active:scale-90 shadow-sm text-xs flex items-center justify-center gap-1 kids-shadow";
+            backspace.innerHTML = "<i class='fa-solid fa-delete-left'></i> Clear";
+            backspace.onclick = () => handleKeyboardInput("BACKSPACE");
+            container.appendChild(backspace);
+        }
+
+        function handleKeyboardInput(char) {
+            const animal = getActiveAnimal();
+
+            if (char === "BACKSPACE") {
+                for (let i = writingTypedLetters.length - 1; i >= 0; i--) {
+                    if (writingTypedLetters[i] !== "") {
+                        writingTypedLetters[i] = "";
+                        break;
+                    }
+                }
+                playTone(350, 0.08);
+            } else {
+                const freeIndex = writingTypedLetters.indexOf("");
+                if (freeIndex !== -1) {
+                    writingTypedLetters[freeIndex] = char;
+                    playTone(500 + freeIndex * 80, 0.08);
+                }
+            }
+
+            renderWritingSlots();
+            checkWritingVictory();
+        }
+
+        function checkWritingVictory() {
+            const animal = getActiveAnimal();
+            const attempt = writingTypedLetters.join("");
+            if (attempt === animal.english.toUpperCase()) {
+                const card = document.getElementById("writing-card");
+                refreshActiveAvatar();
+                card.classList.remove("border-blue-300");
+                card.classList.add("border-green-400", "scale-110");
+
+                setTimeout(() => {
+                    triggerVictoryEffects("writing", animal);
+                }, 300);
+            }
+        }
+
+        // 8. SECCIÓN DE QUIZZ
+        function loadQuizAnimal() {
+            hasListened = true; // Desbloqueado de forma nativa para evitar dar la respuesta de antemano
+            updateLockStateVisuals();
+            resetHints();
+            quizGenderState = Math.random() < 0.5 ? "male" : "female";
+            const animal = getActiveAnimal();
+
+            renderGenderBadge("quiz-gender", animal, quizGenderState);
+            refreshActiveAvatar();
+            
+            // Generar distractores dinámicos
+            const pool = animalsData.filter(a => a.id !== animal.id);
+            const shuffledPool = [...pool].sort(() => Math.random() - 0.5);
+            const distractors = shuffledPool.slice(0, 3);
+            
+            const opt1 = getGenderedAnimal(distractors[0], Math.random() < 0.5 ? "male" : "female");
+            const opt2 = getGenderedAnimal(distractors[1], Math.random() < 0.5 ? "male" : "female");
+            const opt3 = getGenderedAnimal(distractors[2], Math.random() < 0.5 ? "male" : "female");
+
+            const options = [
+                { text: animal.english, correct: true },
+                { text: opt1.english, correct: false },
+                { text: opt2.english, correct: false },
+                { text: opt3.english, correct: false }
+            ].sort(() => Math.random() - 0.5);
+
+            renderQuizOptions(options);
+        }
+
+        function renderQuizOptions(options) {
+            const container = document.getElementById("quiz-options-container");
+            container.innerHTML = "";
+            container.classList.remove("pointer-events-none");
+
+            options.forEach(opt => {
+                const btn = document.createElement("button");
+                btn.className = "bg-white hover:bg-violet-50 border-2 border-violet-200 text-violet-800 font-bold py-3.5 px-4 rounded-2xl transition-all text-lg capitalize active:scale-95 kids-shadow select-none";
+                btn.textContent = opt.text;
+                
+                btn.onclick = () => {
+                    if (opt.correct) {
+                        container.classList.add("pointer-events-none");
+                        btn.className = "bg-emerald-500 border-2 border-emerald-600 text-white font-bold py-3.5 px-4 rounded-2xl transition-all text-lg capitalize kids-shadow-lg select-none scale-105";
+                        triggerVictoryEffects("quiz", getActiveAnimal());
+                    } else {
+                        playTone(180, 0.15);
+                        btn.className = "bg-rose-100 border-2 border-rose-400 text-rose-700 font-bold py-3.5 px-4 rounded-2xl transition-all text-lg capitalize kids-shadow select-none animate-bounce";
+                        showToast("Try another one! You can do it! 🤗", "warning");
+                    }
+                };
+
+                container.appendChild(btn);
+            });
+        }
+
+        // GESTIÓN DEL MODAL DE PRÁCTICA DE ANIMAL EN PANTALLA COMPLETA
+        function openPracticeModal(index) {
+            activePracticeAnimalIndex = index;
+            const baseAnimal = animalsData[index];
+            const animal = getGenderedAnimal(baseAnimal, Math.random() < 0.5 ? "male" : "female");
+            
+            drawAnimalWithClothes("practice-modal-avatar-container", animal.emoji, "text-7xl");
+            document.getElementById("practice-modal-name").textContent = animal.english;
+            
+            // Marcar que el usuario va a ver una práctica (ayuda a evitar aleatorizar al cerrar el modal)
+            didSelectPracticeOrAlbum = true;
+
+            // Mostrar modal de pantalla completa
+            document.getElementById("practice-modal").classList.remove("hidden");
+            speakEnglishWord(animal.english);
+        }
+
+        function playPracticeModalSound() {
+            if (activePracticeAnimalIndex !== -1) {
+                const animal = animalsData[activePracticeAnimalIndex];
+                speakEnglishWord(animal.english);
+            }
+        }
+
+        function closePracticeModal() {
+            document.getElementById("practice-modal").classList.add("hidden");
+            
+            if (activePracticeAnimalIndex !== -1) {
+                // El animal que vio en la práctica completa ahora pasa a ser el animal activo en la actividad actual
+                if (activeGameMode === "spelling") {
+                    spellingProgressIndex = activePracticeAnimalIndex;
+                    localStorage.setItem("land_spelling_idx", spellingProgressIndex);
+                    loadSpellingAnimal();
+                } else if (activeGameMode === "speaking") {
+                    speakingProgressIndex = activePracticeAnimalIndex;
+                    localStorage.setItem("land_speaking_idx", speakingProgressIndex);
+                    loadSpeakingAnimal();
+                } else if (activeGameMode === "writing") {
+                    writingProgressIndex = activePracticeAnimalIndex;
+                    localStorage.setItem("land_writing_idx", writingProgressIndex);
+                    loadWritingAnimal();
+                } else if (activeGameMode === "quiz") {
+                    quizProgressIndex = activePracticeAnimalIndex;
+                    localStorage.setItem("land_quiz_idx", quizProgressIndex);
+                    loadQuizAnimal();
+                }
+                
+                didSelectPracticeOrAlbum = true; // Confirmamos que se hizo una selección intencionada
+                buildCollectionAlbum();
+                updateProgressDrawer();
+                showToast("¡Listo para practicar este animal! 🐾", "success");
+            }
+            
+            activePracticeAnimalIndex = -1;
+            
+            // Cerrar también el menú deslizable lateral (Mochila) para ir directo al juego con el animal elegido
+            const menu = document.getElementById("side-menu");
+            const backdrop = document.getElementById("menu-backdrop");
+            menu.classList.add("-translate-x-full");
+            backdrop.classList.add("hidden");
+        }
+
+        // LOGROS, ESTRELLAS Y RECOMPENSAS
+        function triggerVictoryEffects(mode, animal) {
+            confetti({
+                particleCount: 120,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+
+            playTone(523.25, 0.15); // C5
+            setTimeout(() => playTone(659.25, 0.15), 150); // E5
+            setTimeout(() => playTone(783.99, 0.25), 300); // G5
+
+            stars += animal.stars;
+            localStorage.setItem("land_stars", stars);
+            updateStarUI();
+
+            if (mode === "spelling" && !completedSpelling.includes(animal.id)) {
+                completedSpelling.push(animal.id);
+                localStorage.setItem("land_comp_spell", JSON.stringify(completedSpelling));
+            } else if (mode === "speaking" && !completedSpeaking.includes(animal.id)) {
+                completedSpeaking.push(animal.id);
+                localStorage.setItem("land_comp_speak", JSON.stringify(completedSpeaking));
+            } else if (mode === "writing" && !completedWriting.includes(animal.id)) {
+                completedWriting.push(animal.id);
+                localStorage.setItem("land_comp_write", JSON.stringify(completedWriting));
+            } else if (mode === "quiz" && !completedQuiz.includes(animal.id)) {
+                completedQuiz.push(animal.id);
+                localStorage.setItem("land_comp_quiz", JSON.stringify(completedQuiz));
+            }
+
+            speakEnglishWord(animal.english);
+
+            buildCollectionAlbum();
+            updateProgressDrawer();
+            renderShop();
+
+            // Avance automático tras pequeña pausa a un animal totalmente aleatorio (Spelling, Writing, Quiz)
+            if (mode !== "speaking") {
+                setTimeout(() => {
+                    if (mode === "spelling") {
+                        spellingProgressIndex = getNextRandomIndexForMode("spelling");
+                        localStorage.setItem("land_spelling_idx", spellingProgressIndex);
+                        loadSpellingAnimal();
+                    } else if (mode === "writing") {
+                        writingProgressIndex = getNextRandomIndexForMode("writing");
+                        localStorage.setItem("land_writing_idx", writingProgressIndex);
+                        loadWritingAnimal();
+                    } else if (mode === "quiz") {
+                        quizProgressIndex = getNextRandomIndexForMode("quiz");
+                        localStorage.setItem("land_quiz_idx", quizProgressIndex);
+                        loadQuizAnimal();
+                    }
+                }, 2000);
+            }
+        }
+
+        // NAVEGACIÓN DESLIZABLE Y ACORDEONES (BACKPACK)
+        function toggleMenu() {
+            const menu = document.getElementById("side-menu");
+            const backdrop = document.getElementById("menu-backdrop");
+            
+            if (menu.classList.contains("-translate-x-full")) {
+                // Guardamos el estado de los índices actuales antes de abrir el menú deslizable
+                spellingIndexBeforeMenu = spellingProgressIndex;
+                speakingIndexBeforeMenu = speakingProgressIndex;
+                writingIndexBeforeMenu = writingProgressIndex;
+                quizIndexBeforeMenu = quizProgressIndex;
+                didSelectPracticeOrAlbum = false; // Restablecemos bandera
+
+                menu.classList.remove("-translate-x-full");
+                backdrop.classList.remove("hidden");
+            } else {
+                closeMenuAndApplyAntiCheat();
+            }
+        }
+
+        function closeMenuAndApplyAntiCheat() {
+            const menu = document.getElementById("side-menu");
+            const backdrop = document.getElementById("menu-backdrop");
+            
+            if (menu.classList.contains("-translate-x-full")) return;
+            
+            menu.classList.add("-translate-x-full");
+            backdrop.classList.add("hidden");
+            
+            // Si cerró el menú de forma general y NO seleccionó intencionadamente practicar un animal o cambiar el álbum
+            if (!didSelectPracticeOrAlbum) {
+                if (activeGameMode === "spelling") {
+                    spellingProgressIndex = getNextRandomIndexForMode("spelling");
+                    localStorage.setItem("land_spelling_idx", spellingProgressIndex);
+                    loadSpellingAnimal();
+                } else if (activeGameMode === "speaking") {
+                    speakingProgressIndex = getNextRandomIndexForMode("speaking");
+                    localStorage.setItem("land_speaking_idx", speakingProgressIndex);
+                    loadSpeakingAnimal();
+                } else if (activeGameMode === "writing") {
+                    writingProgressIndex = getNextRandomIndexForMode("writing");
+                    localStorage.setItem("land_writing_idx", writingProgressIndex);
+                    loadWritingAnimal();
+                } else if (activeGameMode === "quiz") {
+                    quizProgressIndex = getNextRandomIndexForMode("quiz");
+                    localStorage.setItem("land_quiz_idx", quizProgressIndex);
+                    loadQuizAnimal();
+                }
+                buildCollectionAlbum();
+                updateProgressDrawer();
+                showToast("Mochila cerrada. ¡Animal sorpresa cargado! 🔀", "info");
+            }
+        }
+
+        function toggleAccordion(id) {
+            const element = document.getElementById(id);
+            const icon = document.getElementById(`${id}-icon`);
+            
+            if (element.classList.contains("hidden")) {
+                element.classList.remove("hidden");
+                icon.classList.replace("fa-chevron-down", "fa-chevron-up");
+            } else {
+                element.classList.add("hidden");
+                icon.classList.replace("fa-chevron-up", "fa-chevron-down");
+            }
+        }
+
+        function buildCollectionAlbum() {
+            const grid = document.getElementById("album-grid");
+            grid.innerHTML = "";
+
+            animalsData.forEach((animal, index) => {
+                const isUnlocked = completedSpelling.includes(animal.id) || completedSpeaking.includes(animal.id) || completedWriting.includes(animal.id) || completedQuiz.includes(animal.id);
+                
+                let statusClass = "bg-stone-100 border-stone-200 text-stone-300 opacity-40"; 
+                let isCurrent = false;
+
+                if (activeGameMode === "spelling" && spellingProgressIndex === index) isCurrent = true;
+                if (activeGameMode === "speaking" && speakingProgressIndex === index) isCurrent = true;
+                if (activeGameMode === "writing" && writingProgressIndex === index) isCurrent = true;
+                if (activeGameMode === "quiz" && quizProgressIndex === index) isCurrent = true;
+
+                if (isCurrent) {
+                    statusClass = "bg-yellow-100 border-yellow-400 text-yellow-700 animate-pulse";
+                } else if (isUnlocked) {
+                    statusClass = "bg-emerald-100 border-emerald-300 text-emerald-800 shadow-sm";
+                }
+
+                const card = document.createElement("button");
+                card.className = `border-2 rounded-xl py-3 flex flex-col items-center justify-center text-3xl font-bold transition-all active:scale-95 kids-shadow ${statusClass}`;
+                card.innerHTML = `<span>${animal.emoji}</span>`;
+                
+                card.onclick = () => {
+                    didSelectPracticeOrAlbum = true; // SÍ se seleccionó intencionadamente
+                    if (activeGameMode === "spelling") {
+                        spellingProgressIndex = index;
+                        localStorage.setItem("land_spelling_idx", index);
+                        loadSpellingAnimal();
+                    } else if (activeGameMode === "speaking") {
+                        speakingProgressIndex = index;
+                        localStorage.setItem("land_speaking_idx", index);
+                        loadSpeakingAnimal();
+                    } else if (activeGameMode === "writing") {
+                        writingProgressIndex = index;
+                        localStorage.setItem("land_writing_idx", index);
+                        loadWritingAnimal();
+                    } else if (activeGameMode === "quiz") {
+                        quizProgressIndex = index;
+                        localStorage.setItem("land_quiz_idx", index);
+                        loadQuizAnimal();
+                    }
+                    buildCollectionAlbum();
+                    showToast("Safariland animal selected! 🦁", "success");
+                    
+                    // Cerrar mochila de forma segura sin activar el anti-trampa
+                    const menu = document.getElementById("side-menu");
+                    const backdrop = document.getElementById("menu-backdrop");
+                    menu.classList.add("-translate-x-full");
+                    backdrop.classList.add("hidden");
+                };
+
+                grid.appendChild(card);
+            });
+        }
+
+        function updateProgressDrawer() {
+            const discovered = new Set([...completedSpelling, ...completedSpeaking, ...completedWriting, ...completedQuiz]);
+            const total = animalsData.length;
+            const progressPercent = (discovered.size / total) * 100;
+
+            document.getElementById("progress-text").textContent = `${discovered.size} / ${total}`;
+            document.getElementById("progress-bar-fill").style.width = `${progressPercent}%`;
+        }
+
+        function updateStarUI() {
+            document.getElementById("star-count-label").textContent = stars;
+        }
+
+        function markCurrentAsDifficult() {
+            const animal = getActiveAnimal();
+            if (!difficultWords.includes(animal.id)) {
+                difficultWords.push(animal.id);
+                localStorage.setItem("land_difficult", JSON.stringify(difficultWords));
+                renderPracticeRoom();
+                showToast("Added to your Practice Room! 📂", "success");
+            } else {
+                showToast("Already in your Practice Room! 📁", "info");
+            }
+        }
+
+        function renderPracticeRoom() {
+            const list = document.getElementById("practice-list");
+            list.innerHTML = "";
+
+            if (difficultWords.length === 0) {
+                list.innerHTML = `<div class='text-xs text-stone-400 py-3 text-center'>No tricky words yet. Add them during games!</div>`;
+                return;
+            }
+
+            difficultWords.forEach((id, index) => {
+                const animal = animalsData.find(a => a.id === id);
+                if (!animal) return;
+
+                const item = document.createElement("div");
+                item.className = "flex items-center justify-between bg-emerald-50 border border-emerald-100 rounded-xl p-2.5 text-emerald-950 font-bold shadow-sm";
+                item.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <span class="text-xl">🐾</span>
+                        <span class="text-sm tracking-wide text-emerald-800">Tricky Word #${index + 1}</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="openPracticeModal(${animalsData.indexOf(animal)})" class="bg-emerald-500 hover:bg-emerald-600 text-white rounded-lg px-2.5 py-1 text-xs active:scale-95 transition-all">
+                            Practice
+                        </button>
+                        <button onclick="removeFromPractice(${animal.id})" class="text-rose-500 hover:text-rose-600 p-1 text-sm active:scale-95 transition-all">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        function practiceAnimal(index) {
+            didSelectPracticeOrAlbum = true;
+            if (activeGameMode === "spelling") {
+                spellingProgressIndex = index;
+                localStorage.setItem("land_spelling_idx", index);
+                loadSpellingAnimal();
+            } else if (activeGameMode === "speaking") {
+                speakingProgressIndex = index;
+                localStorage.setItem("land_speaking_idx", index);
+                loadSpeakingAnimal();
+            } else if (activeGameMode === "writing") {
+                writingProgressIndex = index;
+                localStorage.setItem("land_writing_idx", index);
+                loadWritingAnimal();
+            } else if (activeGameMode === "quiz") {
+                quizProgressIndex = index;
+                localStorage.setItem("land_quiz_idx", index);
+                loadQuizAnimal();
+            }
+            toggleMenu();
+            showToast("Let's master this animal! 🚀", "success");
+        }
+
+        function removeFromPractice(id) {
+            difficultWords = difficultWords.filter(item => item !== id);
+            localStorage.setItem("land_difficult", JSON.stringify(difficultWords));
+            renderPracticeRoom();
+            showToast("Removed from Practice Room 📁", "info");
+        }
+
+        function playCurrentAnimalSound() {
+            if (activeGameMode === "quiz") return;
+            const animal = getActiveAnimal();
+            speakEnglishWord(animal.english);
+
+            // Desbloquear actividad cuando escuchen la pronunciación
+            if (!hasListened) {
+                hasListened = true;
+                updateLockStateVisuals();
+                showToast("Unlocked! Let's play! 🌟", "success");
+            }
+        }
+
+        function speakEnglishWord(word) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(word);
+                utterance.lang = 'en-US';
+                
+                utterance.rate = 0.82; 
+                utterance.pitch = 1.35; 
+                
+                const voices = window.speechSynthesis.getVoices();
+                const naturalFemaleVoice = voices.find(v => 
+                    v.lang.includes('en-US') && 
+                    (v.name.includes('Google') || v.name.includes('Samantha') || v.name.includes('Natural') || v.name.includes('Female') || v.name.includes('Zira'))
+                ) || voices.find(v => v.lang.startsWith('en'));
+                
+                if (naturalFemaleVoice) {
+                    utterance.voice = naturalFemaleVoice;
+                }
+                
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // Inicializar getVoices para precargar en navegadores con carga asíncrona
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.getVoices();
+        }
+
+        // ALGORITMO DE DISTANCIA DE LEVENSHTEIN (Para accesibilidad en la voz)
+        function getLevenshteinDistance(a, b) {
+            const matrix = [];
+            for (let i = 0; i <= b.length; i++) matrix[i] = [i];
+            for (let j = 0; j <= a.length; j++) matrix[0][j] = j;
+            for (let i = 1; i <= b.length; i++) {
+                for (let j = 1; j <= a.length; j++) {
+                    if (b.charAt(i - 1) === a.charAt(j - 1)) {
+                        matrix[i][j] = matrix[i - 1][j - 1];
+                    } else {
+                        matrix[i][j] = Math.min(
+                            matrix[i - 1][j - 1] + 1, // Sustitución
+                            matrix[i][j - 1] + 1,     // Inserción
+                            matrix[i - 1][j] + 1      // Eliminación
+                        );
+                    }
+                }
+            }
+            return matrix[b.length][a.length];
+        }
+
+        // Validador fonético accesible amigable para niños (Umbral del 80%)
+        function isPronunciationClose(spoken, target) {
+            const cleanSpoken = spoken.toLowerCase().replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g, "").trim();
+            const cleanTarget = target.toLowerCase().trim();
+            
+            // Si coincide exactamente o una cadena contiene a la otra
+            if (cleanSpoken.includes(cleanTarget) || cleanTarget.includes(cleanSpoken)) {
+                return true;
+            }
+            
+            // Dividir en palabras y evaluar similitud en cada una (Tolerancia 80%)
+            const spokenWords = cleanSpoken.split(/\s+/);
+            for (let word of spokenWords) {
+                if (word.length === 0) continue;
+                const distance = getLevenshteinDistance(word, cleanTarget);
+                const maxLength = Math.max(word.length, cleanTarget.length);
+                const similarity = 1 - (distance / maxLength);
+                
+                // Si la palabra hablada tiene al menos 80% de similitud, la damos por buena
+                if (similarity >= 0.80) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        let audioCtx = null;
+        function playTone(freq, duration) {
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                
+                osc.type = "sine";
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                
+                gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+                
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {
+                console.log("AudioContext not allowed or ready:", e);
+            }
+        }
+
+        function showToast(message, type = "info") {
+            const container = document.getElementById("toast-container");
+            const toast = document.createElement("div");
+            
+            let bgClass = "bg-amber-600";
+            if (type === "success") bgClass = "bg-emerald-600";
+            if (type === "warning") bgClass = "bg-rose-600";
+
+            toast.className = `${bgClass} text-white font-bold px-4 py-2.5 rounded-2xl shadow-md flex items-center gap-2 mb-2 transition-all duration-300 transform translate-y-4 opacity-0 text-sm select-none max-w-xs text-center`;
+            toast.textContent = message;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.remove("translate-y-4", "opacity-0");
+            }, 10);
+
+            setTimeout(() => {
+                toast.classList.add("opacity-0", "translate-y-2");
+                setTimeout(() => toast.remove(), 300);
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
